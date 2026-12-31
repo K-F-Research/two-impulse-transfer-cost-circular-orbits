@@ -42,8 +42,7 @@ Scope note: this is a numerical benchmark of the surrogate's accuracy and
 speed on one representative test problem, not a claim that this surrogate
 has been deployed inside any specific external mission-design tool.
 
-Cited in the manuscript (Section 7.2) as
-`circular/hohmann_local_minimum/surrogate_benchmark/benchmark_quadratic_surrogate.py`.
+Supports Table 7 of the article (Section 7.2).
 """
 
 import time
@@ -84,7 +83,7 @@ def hohmann_baseline(R):
 
 
 V0 = hohmann_baseline(R)
-K_table = 0.091063  # from the manuscript's Section 4.8 table, R=1.5
+K_table = 0.091063  # from Table 2 of the article (Section 4.8), R=1.5
 
 
 def cost_exact(phi, R=R):

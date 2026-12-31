@@ -5,6 +5,9 @@ Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 **Scientific status:** PROVEN — ANALYTICALLY, without restriction.
 **Reproducibility status:** REPRODUCED (two independent scripts, see below).
 
+**Article reference:** this is the proof of Theorem 3.24 (Section 3.13). The
+article writes `kappa` for `w = R^(-1/2)` and `w` for `z = sqrt(p)`.
+
 ## Statement
 
 For every `R > 1` and every `phi in (0,pi)`, with `p` the semi-latus
@@ -85,7 +88,7 @@ term vanishes at a stationary point).
 
 ## Verification performed
 
-Two independent scripts are provided, both re-executed in this session
+Two independent scripts are provided, both re-executed for this deposit
 with no error:
 
 - `assumption_H_proof_certificate.py` — the external collaborator's

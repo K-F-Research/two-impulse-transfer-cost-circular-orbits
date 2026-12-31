@@ -1,0 +1,14 @@
+R=1.0001: 1 sign change(s) on 160 angles; phi_c=179.99594878 deg, w=0.333341657813, slope of V''=-2.05306e+12
+R=1.001: 1 sign change(s) on 160 angles; phi_c=179.95950617 deg, w=0.333415781915, slope of V''=-2.05535e+9
+R=1.01: 1 sign change(s) on 160 angles; phi_c=179.59703293 deg, w=0.334078843014, slope of V''=-2.07711e+6
+R=1.1557: 1 sign change(s) on 160 angles; phi_c=174.57380789 deg, w=0.329647097538, slope of V''=-584.238
+R=1.1558: 1 sign change(s) on 160 angles; phi_c=174.57101792 deg, w=0.329637809784, slope of V''=-583.118
+R=2: 1 sign change(s) on 160 angles; phi_c=164.37105165 deg, w=0.306980813902, slope of V''=-4.24206
+R=4: 1 sign change(s) on 160 angles; phi_c=151.13331002 deg, w=0.431799979101, slope of V''=-0.634068
+R=30: 1 sign change(s) on 160 angles; phi_c=104.13837026 deg, w=0.908753923227, slope of V''=-0.153391
+R=172.12: 1 sign change(s) on 160 angles; phi_c=93.524757572 deg, w=0.987895862613, slope of V''=-0.146541
+R=172.13: 1 sign change(s) on 160 angles; phi_c=93.524606127 deg, w=0.987896741407, slope of V''=-0.146541
+R=1375.1: 1 sign change(s) on 160 angles; phi_c=90.844622443 deg, w=0.999999974551, slope of V''=-0.134971
+R=1375.2: 1 sign change(s) on 160 angles; phi_c=90.844583189 deg, w=1.00000006431, slope of V''=-0.134971
+R=10000: 1 sign change(s) on 160 angles; phi_c=90.256362222 deg, w=1.00059304767, slope of V''=-0.129018
+R=1000000: 1 sign change(s) on 160 angles; phi_c=90.022420849 deg, w=1.00009245411, slope of V''=-0.125419

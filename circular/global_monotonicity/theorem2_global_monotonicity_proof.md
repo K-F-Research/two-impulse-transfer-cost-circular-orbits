@@ -194,11 +194,10 @@ point p* itself. Consequently:
 
 We therefore do not prove uniqueness of p* -- we show it is not necessary
 for the targeted conclusion, thanks to the uniformity of the sign of
-d_phi F over the whole localization zone (Sec. 8, Lemma 8.2). A strict
-uniqueness proof (via convexity of F in p, not established here) would
-remain useful for other reasons (uniqueness of the numerical solution,
-physical interpretation) but is **not** a prerequisite of the monotonicity
-theorem targeted here.
+d_phi F over the whole localization zone (Sec. 8, Lemma 8.2). Uniqueness is
+nevertheless true: it is Theorem 3.24 of the article, proved in
+`circular/existence_uniqueness_minimizer/`. It is **not** a prerequisite of the
+monotonicity theorem targeted here.
 
 ---
 
@@ -541,7 +540,7 @@ derivative); its proof depends on no property specific to V_R.
 
 ---
 
-**The final chain, in the exact form to appear in the manuscript** (no step
+**The final chain, as in the article (Section 3.10)** (no step
 introduces uniqueness of p*):
 
   D'(p)>0
@@ -597,7 +596,8 @@ without requiring any control of boundary behavior: the endpoint phi -> pi-
 is not required for the monotonicity theorem and is therefore left outside
 the scope of the present analysis. The numerical observation (p*(phi)->0+,
 regular behavior with no apparent pathology, Sec. 14) remains available as
-a numerical remark but is not presented as an established asymptotic claim.
+a numerical remark here. The article analyzes this endpoint in Section 5.8
+(Proposition 5.11), where it gives the sign of the angular curvature.
 
 ---
 
@@ -607,8 +607,8 @@ a numerical remark but is not presented as an established asymptotic claim.
 proving, K(R)>0.** What it gives directly is the qualitative structure
 V_R(phi)>V_R(0) for phi>0 -- consistent with, but logically distinct from,
 the local expansion V_R(phi)=V_H+K(R)*phi^2+O(phi^4) already established in
-Theorem 1 / the Lemma-1 folder. The natural even extension
-V_R(-phi)=V_R(phi) gives V_R'(0+)=0, which is equally consistent (the
+`circular/hohmann_local_minimum/` (article Theorem 2). The even extension
+V_R(-phi)=V_R(phi), a symmetry of the algebraic cost only, gives V_R'(0+)=0, which is equally consistent (the
 global theorem concerns the open interval (0,pi), not phi=0 itself -- no
 contradiction, simply two results at different scales):
 

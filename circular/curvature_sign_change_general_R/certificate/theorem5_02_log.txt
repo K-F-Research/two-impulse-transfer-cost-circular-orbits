@@ -1,0 +1,18 @@
+[    0.1s] B4>0: checked
+[   19.8s] Res_rho(F,W) = -34828517376 [('t^2 + 2', 1), ('2*t^2 + 1', 1), ('poly(839 terms, degrees (40, 25, 0))', 1), ('w - 1', 6), ('t - w', 6), ('t^2*w^2 - 2*t^2 + w^2', 8), ('t + 1', 14), ('2*t^2*w - 3*t^2 + 2*t*w - 3*t + 2*w', 16), ('t - 1', 30), ('poly(9 terms, degrees (3, 2, 0))', 36), ('t', 42)]
+[   74.3s] Gamma: 839 terms, degrees (t,w)=(40,25); Res_w(Gamma,dGamma/dw): degree 1915
+[  154.1s] real roots t>1: ['1.07506664942', '1.40496008436', '1.50519369179', '7.63808617559', '8.50898042938', '13.1196589985']
+[  154.3s] double zero t=1.07506664942, w=0.329640754372: physical rho=0.104126947990 is a zero of W, transversality 0.45964
+[  154.3s] t=1.40496008436: the double zero is not in [0,m]
+[  154.3s] t=1.50519369179: the double zero is not in [0,m]
+[  154.3s] t=7.63808617559: the double zero is not in [0,m]
+[  154.4s] t=8.50898042938: the double zero is not in [0,m]
+[  154.5s] double zero t=13.1196589985, w=0.987896341766: physical rho=0.853006883638 is a zero of W, transversality 8.7784e+85
+[  154.5s] w=1: F divisible by (rho + 1)^2, W by ^2; other common roots need t in ['37.0827230842']
+[  154.6s]    t=37.0827230842: physical zero, rho=0.941538903029, transversality 1.7172e+119
+[  154.6s] L=0: F divisible by (rho)^2, W by ^2; other common roots need t in []
+[  154.7s] R=2: zeros w of Gamma in (0,m), physical rho there, W=0 there? [('0.30698081390187630872', '0.352938984445', 'ZERO'), ('0.56752246297718893874', '0.354585904227', 'no')]
+[  154.8s] R=4: zeros w of Gamma in (0,m), physical rho there, W=0 there? [('0.43179997910130317345', '0.521304413987', 'ZERO'), ('0.60562233377816822666', '0.510869771538', 'no')]
+[  154.8s] R=4, w=1.20000000000: rho=0.292438804180, W=-3.9637e+7
+[  154.8s] R=4, w=0.200000000000: rho=0.524170658722, W=2.1806e+28
+[  154.8s] DONE

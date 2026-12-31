@@ -21,6 +21,14 @@ The notational conventions used throughout (`phi := pi - Delta_theta`, and
 `R := r2/r1` in Section 8) are consistent with
 `docs/mathematical_conventions.md`.
 
+> **Relation to the article.** The article proves the same result (Theorem 2) in
+> Section 4 with a different treatment of the minimizers: Proposition 4.3 confines
+> all of them by the localization of Section 3.6 and shows that they are analytic in
+> `tau = sin^2(phi/2)`. That proof excludes every competing scale and gives the
+> `O(phi^4)` remainder; it takes precedence over Sec. 4bis below. The values
+> `Delta_theta > pi` used below express the algebraic symmetry of the cost only:
+> such arcs are not admissible transfers (Lemma 2.1 of the article).
+
 ---
 
 ## 0. Scope of this document
@@ -261,8 +269,9 @@ family $\delta=O(\varphi^2)$, whose gap to $\Delta v_{\text{Hohmann}}$ tends
 to $0$. $\blacksquare$
 
 **Parity.** $\Delta v_T(p,\pi-\varphi)$ and $\Delta v_T(p,\pi+\varphi)$
-correspond to transfers that are mirror images of one another (reversing the
-direction of travel of the angle $\Delta\theta$ around $\pi$, at fixed $p$):
+have the same algebraic expression, which depends on $\Delta\theta$ only through
+$\cos\Delta\theta$ and $\sin^2\Delta\theta$ (this is a symmetry of the formula, not
+of the physical arcs):
 the function $\varphi\mapsto\min_p\Delta v_T(p,\pi-\varphi)$ is therefore
 even. This rules out, on the competitive family, any term of order
 $\varphi^1,\varphi^3,\ldots$ in the expansion of $p^*(\varphi)-p_H$
@@ -583,7 +592,8 @@ the other. Together, they characterize the Hohmann point as both a global
 minimum *and* a strict local minimum in angle -- a property of shape (the
 "valley" has no false plateau around its lowest point), not merely of
 position. Monotonicity over the whole interval $(0,\pi)$ -- beyond this local
-neighborhood -- remains an open, distinct question, not addressed here.
+neighborhood -- is a distinct result, proved in `circular/global_monotonicity/`
+(Theorem 1 of the article).
 Likewise, this result concerns exclusively two-impulse transfers: beyond
 $R=r_2/r_1\approx11.94$, a three-impulse bi-elliptic transfer can cost less
 (Prussing, 1992) -- outside the scope of this document, which by construction

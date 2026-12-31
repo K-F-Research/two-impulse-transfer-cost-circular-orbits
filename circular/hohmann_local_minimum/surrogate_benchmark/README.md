@@ -6,7 +6,7 @@ Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 
 `benchmark_quadratic_surrogate.py` is a standalone numerical benchmark
 supporting the discussion of practical relevance in Section 7.2 of the
-published article. It quantifies,
+published article (Table 7). It quantifies,
 rather than merely asserts, the claim that Theorem 2's closed-form
 curvature coefficient $K(r_1,r_2)$ gives a cheap and accurate surrogate
 for the exact two-impulse transfer cost over a bounded range of angular

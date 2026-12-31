@@ -21,7 +21,7 @@ increases as soon as the transfer angle departs, even slightly, from the
 Hohmann value. The core proof (Sections 1-9) is a pure analytic argument,
 not a computation; `verify_proposition_4_3_subquadratic_scales.py` (see
 below) is a later, separate numerical confirmation of one specific
-generalization used within it (Proposition 4.3).
+generalization of its Sec. 4bis.
 
 The proof is organized as five numbered lemmas plus one local
 characterization (named "Lemma 3" for ease of reference), concluding with
@@ -31,8 +31,9 @@ for every ratio $R=r_2/r_1 \neq 1$ via an explicit rationalizing
 substitution and a difference-of-squares factorization into three manifestly
 positive factors.
 
-`verify_proposition_4_3_subquadratic_scales.py` independently confirms
-Proposition 4.3's generalized form: that for every exponent
+`verify_proposition_4_3_subquadratic_scales.py` numerically illustrates a
+consequence of Proposition 4.3 of the article (Step 1, which excludes every
+competing scale by compactness): for every exponent
 $\gamma\in[1,2)$, a path $p(\varphi)=p_H+\beta\varphi^\gamma$ is
 non-competitive with the Hohmann-adjacent family, because its cost excess
 decays like $\varphi^{2\gamma-2}$ -- strictly slower than $\varphi^2$. It
@@ -49,7 +50,7 @@ $V_R(0)+K(r_1,r_2)\varphi^2$ against the exact two-impulse cost (minimized
 over $p$) on the constrained problem $\min V_R(\varphi)$ s.t.
 $\varphi\ge\varphi_{\min}$, at $R=1.5$, for $\varphi_{\min}$ from $5^\circ$
 to $30^\circ$. This constraint is necessary to make the comparison
-non-trivial: by Theorem 1, the unconstrained problem always has its
+non-trivial: by Theorem 1 of the article, the unconstrained problem always has its
 minimum at $\varphi=0$.
 
 ## Status
@@ -60,7 +61,7 @@ minimum at $\varphi=0$.
   (Sections 1-9) is a hand proof with no associated script; every algebraic
   step in Sections 4bis through 9 and both appendices has been
   independently re-read against the stated conclusions, with no error
-  found. Proposition 4.3's generalized exponent claim is additionally
+  found. The exponent claim on sub-quadratic scales is additionally
   `REPRODUCED` by `verify_proposition_4_3_subquadratic_scales.py`: running
   it gives empirical exponents converging to $0,\,0.5,\,1,\,1.5$ for
   $\gamma=1,\,1.25,\,1.5,\,1.75$ respectively, matching the predicted

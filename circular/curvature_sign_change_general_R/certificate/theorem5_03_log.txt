@@ -1,0 +1,34 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+PARI version [2, 15, 4]
+(a) Res_rho(F,W) = -c E5 E6 Gamma: 200 random points, all equal
+(a) Res_w(Gamma,dGamma/dw) = product of the stored factors: 200 random values of t, all equal
+(b) Res_w(Gamma,dGamma/dw), irreducible factor of degree 214: 2 real zeros > 1
+(b) Res_w(Gamma,dGamma/dw), irreducible factor of degree 444: 4 real zeros > 1
+(b) total: 6 zeros in (1,oo)
+(b) w=1, irreducible factor of degree 12: 1 real zeros > 1
+(b) w=1: 1 zeros in (1,oo)
+(b) L=0: 0 zeros in (1,oo)
+(c) sign changes confirmed in integer arithmetic:
+   t in 10^-30 * [1075066649417339975040525456490, +1]   R=1.155768
+   t in 10^-30 * [1404960084357578870364510081344, +1]   R=1.973913
+   t in 10^-30 * [1505193691794914288896121788803, +1]   R=2.265608
+   t in 10^-30 * [7638086175585348435399767522091, +1]   R=58.340360
+   t in 10^-30 * [8508980429377290248206117936376, +1]   R=72.402748
+   t in 10^-30 * [13119658998546680089925156469386, +1]   R=172.125452
+   t in 10^-30 * [37082723084185286552659584493058, +1]   R=1375.128351
+(d) t=1.0750666494 w=0.3296407544; roots rho of F, |W| there relative to the sum of its terms, N_rho:
+      rho=0.1041269480+0.0000000000i  1.9e-223  N_rho=+0.01924
+      rho=0.3196716296+0.0000000000i  5.3e-224  N_rho=-0.6153
+      rho=4.1416174869+0.0000000000i  1.6e-02  N_rho=-4.114
+      rho=7.9880938767+0.0000000000i  2.7e-01  N_rho=+7.183
+(d) t=13.1196589985 w=0.9878963418; roots rho of F, |W| there relative to the sum of its terms, N_rho:
+      rho=0.8530068836+0.0000000000i  3.3e-213  N_rho=+7109
+      rho=1.1793699068+0.0000000000i  2.8e-213  N_rho=+1.155e+04
+      rho=-1.0076512223-0.0230349157i  1.7e-01  N_rho=+9190
+      rho=-1.0076512223+0.0230349157i  1.7e-01  N_rho=+9190
+(d) t=37.0827230842 w=1.0000000000; roots rho of F, |W| there relative to the sum of its terms, N_rho:
+      rho=-1.0000000000+0.0000000000i  2.2e-212  N_rho=+2.038e+05
+      rho=-1.0000000000+0.0000000000i  2.2e-212  N_rho=+2.038e+05
+      rho=0.9415389030+0.0000000000i  5.4e-212  N_rho=+1.863e+05
+      rho=1.0630444138+0.0000000000i  1.2e-01  N_rho=+2.236e+05
+DONE

@@ -2,9 +2,9 @@
 Copyright (c) 2026 - Frederic G. Speyser & Kseniya Vyatkina
 
 Note:
-Independent numerical confirmation of Proposition 4.3 (non-competitiveness
-of every sub-quadratic scale), the generalization used to close Theorem 2's
-asymptotic-scale gap: for every path p(phi) = p_H + beta*phi^gamma with
+Numerical illustration of a consequence of Proposition 4.3 of the article
+(non-competitiveness of every sub-quadratic scale; the article proves it by
+compactness, Section 4.4, Step 1): for every path p(phi) = p_H + beta*phi^gamma with
 gamma in [1,2), the excess cost over the Hohmann transfer decays like
 phi^(2*gamma-2) as phi -> 0 -- strictly slower than the phi^2 excess
 achievable along the admitted competitive family (gamma=2) -- so no such
@@ -32,10 +32,8 @@ converging, as phi -> 0, to 0.0, 0.5, 1.0, 1.5 for gamma = 1, 1.25, 1.5,
 confirming the generalized exclusion over the full continuum gamma in
 [1,2), not merely gamma=1.
 
-Scope note: this script confirms the predicted EXPONENT only. The proof's
-additional claim about the exact leading COEFFICIENT (P*beta^2*s^2) is
-established analytically in the manuscript (Section 4.2) and was checked
-separately there; reproducing that coefficient match is not included here.
+Scope note: this script confirms the predicted EXPONENT only. The
+exact leading coefficient is not checked here, and the article does not use it.
 """
 
 import mpmath as mp

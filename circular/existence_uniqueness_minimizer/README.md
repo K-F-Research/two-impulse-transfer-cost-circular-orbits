@@ -2,31 +2,16 @@
 
 Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 
-**Scientific status:** SUPPLEMENTARY (not part of the published manuscript,
-Reference [8]) -- scientifically PROVEN -- ANALYTICALLY on its own terms.
+**Article reference:** Theorem 3.24 of the article.
+**Scientific status:** PROVEN -- ANALYTICALLY.
 **Reproducibility status:** REPRODUCED (technical audit, 2026-10-25).
 
-**Not an article lemma.** This folder's result does **not** correspond to a
-numbered lemma in the published manuscript. The article's own Theorem 1
-(global monotonicity) is proved by a stronger, more direct argument that
-explicitly does **not** require uniqueness of the minimizer -- see the
-article's abstract ("Theorem 1 proves that V_R is strictly increasing on
-(0,pi) for every R > 1, without requiring uniqueness of the minimizer") and
-Section 3 ("We do not assume uniqueness of the minimizer. What is
-established below is in fact stronger than uniqueness would require..."). An
-earlier line of work on this project pursued uniqueness as "Assumption H"
-before that stronger, uniqueness-free argument was found for Theorem 1; this
-folder is the completed proof of that earlier, no-longer-necessary
-assumption, kept because it is true, proved, and still useful (see below),
-not because the published Theorem 1 depends on it.
+Theorem 1 of the article (global monotonicity) does not need this result.
+Theorems 3, 4 and 5 use it to identify the physical branch.
 
-**Why it is kept in this repository.** The package's numerical solver
-(`otca_c.core`) finds p* by root-finding: it looks for a point where the
-cost function's derivative with respect to p vanishes. That procedure is
-only guaranteed to return *the* global minimum -- not an arbitrary local one
--- if the global minimizer is unique. This folder's result is what justifies
-that guarantee for the software, independently of how the published
-Theorem 1 itself is proved.
+**Use in the software.** The numerical solver (`otca_c.core`) finds p* by
+root-finding on the derivative of the cost with respect to p. This returns
+the global minimum because the stationary point is unique.
 
 **Also a dependency of `theorem_4/05_upper_bridge`.** The region's
 certificate for `theorem_4` at R=2 relies on global uniqueness of the

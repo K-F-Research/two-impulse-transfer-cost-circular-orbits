@@ -19,7 +19,7 @@
       {
         "file": "assumption_H_independent_verification.py",
         "role": "from-scratch reconstruction of every algebraic step of the proof, starting from the manuscript's original S1, S2 formulas (Sec. 2-3) rather than from the already-substituted notation of assumption_H_proof_certificate.py",
-        "sha256": "69102b3170e29abac506e9e13884e8b7eeedf70c3218361af6aa5d05677cd5fc",
+        "sha256": "5f9a219ab02fda49b0045244a9126452c32bdb374d8fae36b4e1f33dd3232bfc",
         "result": "every identity confirmed exactly (symbolic difference zero), under the standing hypothesis 0<w<1, which is guaranteed by R>1"
       }
     ],
@@ -39,7 +39,7 @@
       "use": "invokes Assumption H's non-degeneracy result (C_pp > 0 at every stationary point) as the premise of its topological closure argument (part (ii) of that script's printed derivation)"
     },
     "theorem_4_05_upper_bridge": {
-      "path": "circular/theorem_4/05_upper_bridge/certificate/upper_bridge_certificate.json",
+      "path": "circular/theorem_4/05_upper_bridge/upper_bridge_certificate.json",
       "field": "branch_identification_note.closure",
       "use": "cites the global existence and uniqueness of p*(phi,R) (established via Assumption H plus lemma1_closure_stationary_point.py) to close the obligation that the certified Hohmann tile family represents the entire physical stationary branch segment it covers",
       "notational_correspondence": "the correspondence between this folder's substituted variables (s or z := sqrt(p), w := R^(-1/2), q := cot(phi/2)) and the Hohmann bridge's native (p, phi, t) variables is checked numerically in theorem_4/05_upper_bridge's own certificate (field branch_identification_note.closure.notational_correspondence_check), not re-derived here"
@@ -48,7 +48,7 @@
   "provenance": {
     "readme": {
       "file": "README.md",
-      "sha256": "f1e711d83e394e24205287c065c5687918063aa919131de330a52bb5cbb7ec93"
+      "sha256": "1d5169fecbad0466aa8febc3d3513eab0bd24cc0b7fc3a68f1340fe79ee07e98"
     },
     "software_versions": {
       "python": "3.13.18",
@@ -56,7 +56,7 @@
       "mpmath": "1.3.0"
     },
     "auditor": {
-      "status": "pending",
+      "status": "open_to_independent_review",
       "path": null
     }
   }
