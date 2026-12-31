@@ -21,25 +21,27 @@ This repository accompanies the paper *Monotonicity, Convexity, and Curvature of
 
 It provides the mathematical proofs and their computational certificates, a reference software implementation, and an interactive demonstrator for optimal two-impulse transfers between circular orbits.
 
-For the scientific and reproducibility status of each theorem, lemma, and conjecture—including the distinction between results numbered in the article and supplementary results—see [`STATUS.md`](STATUS.md). The **Numbering note** in that file explains the correspondence in detail.
+For the scientific and reproducibility status of each result, see [`STATUS.md`](STATUS.md). The **Numbering note** in that file explains the correspondence in detail.
 
 ## Repository contents
 
-- **`circular/`** — Proofs and computational certificates for two-impulse transfers between circular orbits. Topics include existence and uniqueness of the minimizer, global monotonicity, universal convexity, and the curvature/inflection structure, including the still-open extension to general values of \(R\).
+- **`circular/`** — Proofs and computational certificates for two-impulse transfers between circular orbits. Topics include existence and uniqueness of the minimizer, global monotonicity, universal convexity, and the curvature/inflection structure, including its extension to every \(R>1\) (Theorem 5).
 
-  **Theorem-numbering note:** the internal labels “Theorem 1” and “Theorem 2” in `hohmann_local_minimum/` and `global_monotonicity/` are swapped relative to the article's numbering. In addition, `existence_uniqueness_minimizer/` and `curvature_sign_change_general_R/` contain results that are not numbered theorems or conjectures in the published article. Consult [`STATUS.md`](STATUS.md) and [`docs/mathematical_conventions.md`](docs/mathematical_conventions.md) before identifying a folder result as “the article's Theorem N.”
+  **Theorem-numbering note:** the internal labels “Theorem 1” and “Theorem 2” in `hohmann_local_minimum/` and `global_monotonicity/` are swapped relative to the article's numbering. In addition, `existence_uniqueness_minimizer/` contains the article's Theorem 3.24, and `curvature_sign_change_general_R/` contains Theorem 5 (Section 5.8). Consult [`STATUS.md`](STATUS.md) and [`docs/mathematical_conventions.md`](docs/mathematical_conventions.md) before identifying a folder result as “the article's Theorem N.”
 
 - **`2i-OTCA-C-v1.0-algorithm/`** — **2i-OTCA-C** (*Two-Impulse Orbital Transfer Cost Algorithm — Circular Case*), a software component implementing the circular-case cost function, the admissible-angle reduction enabled by the proven monotonicity result, and a fast closed-form surrogate valid near the Hohmann transfer. Its scope is limited to the circular case; see the directory's README for scope and exclusions.
 
-- **`2i-OTCA-C-v1.0-demo/`** — Interactive, bilingual (English/French) HTML demonstrator featuring live solutions, independent geometry/Lambert cross-checks, and a Keplerian-speed animation of the transfer arc.
+- **`2i-OTCA-C-v1.0-demo/`** — Interactive, bilingual (English/French) HTML demonstrator featuring live solutions, independent geometry/Lambert cross-checks, a Keplerian-speed animation of the transfer arc, and an illustrated reading guide for non-specialist readers. The guide is also provided as a PDF in English (`Reading_Guide_EN.pdf`) and in French (`Guide_de_lecture_FR.pdf`).
 
 - **[`docs/mathematical_conventions.md`](docs/mathematical_conventions.md)** — The repository's reference for notation and mathematical conventions.
+
+- **`SHA256SUMS.txt`** and **`verify_sha256.py`** — SHA-256 of every file of the repository, and a script that checks them together with the hashes recorded in the certificates (`python3 verify_sha256.py`).
 
 - **[`docs/proof_dependencies.md`](docs/proof_dependencies.md)** — Dependency map linking theorems and lemmas to the hypotheses on which they rely.
 
 ## Interactive demonstrator
 
-The [2i-OTCA-C v1.0 demonstrator](https://k-f-research.github.io/two-impulse-transfer-cost-circular-orbits/2i-OTCA-C-v1.0-demo/index.html) runs in a modern web browser. It requires no installation and allows users to explore transfer solutions, review the theoretical results, and consult the Algorithms documentation.
+The [2i-OTCA-C v1.0 demonstrator](https://k-f-research.github.io/two-impulse-transfer-cost-circular-orbits/2i-OTCA-C-v1.0-demo/index.html) runs in a modern web browser. It requires no installation and allows users to explore transfer solutions, review the theoretical results, consult the Algorithms documentation, and read an illustrated guide to the article written for non-specialists.
 
 ## Scope and limitations
 
@@ -85,7 +87,7 @@ Speyser, F. G., & Vyatkina, K. (2026). *Monotonicity, Convexity, and Curvature o
 
 **Software — algorithm**  
 Speyser, F. G., & Vyatkina, K. (2026). *Two-Impulse Transfer Cost Between Circular Orbits* (Version v1.0) [Computer software]. Zenodo.  
-[https://doi.org/10.5281/zenodo.24355454](https://doi.org/10.5281/zenodo.24355454)
+[https://doi.org/10.5281/zenodo.24355453](https://doi.org/10.5281/zenodo.24355453)
 
 ## Contact
 

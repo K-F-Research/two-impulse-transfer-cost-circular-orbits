@@ -21,25 +21,27 @@ Ce dépôt accompagne l'article *Monotonicity, Convexity, and Curvature of the O
 
 Il rassemble les démonstrations mathématiques et leurs certificats computationnels, une implémentation logicielle de référence ainsi qu'un démonstrateur interactif consacrés aux transferts optimaux à deux impulsions entre orbites circulaires.
 
-Le fichier [`STATUS.md`](STATUS.md) présente l'état scientifique et reproductible de chaque théorème, lemme et conjecture. Il distingue notamment les résultats numérotés dans l'article des résultats complémentaires qui ne font pas partie de sa numérotation. La section **Numbering note** de ce fichier précise cette correspondance.
+Le fichier [`STATUS.md`](STATUS.md) présente l'état scientifique et reproductible de chaque résultat. La section **Numbering note** de ce fichier précise cette correspondance.
 
 ## Contenu du dépôt
 
-- **`circular/`** — Démonstrations et certificats computationnels relatifs aux transferts à deux impulsions entre orbites circulaires : existence et unicité du minimiseur, monotonie globale, convexité universelle et structure de courbure et d'inflexion, y compris l'extension encore ouverte au cas général en \(R\).
+- **`circular/`** — Démonstrations et certificats computationnels relatifs aux transferts à deux impulsions entre orbites circulaires : existence et unicité du minimiseur, monotonie globale, convexité universelle et structure de courbure et d'inflexion, y compris son extension à tout \(R>1\) (théorème 5).
 
-  **Note sur la numérotation des théorèmes :** les intitulés internes « Theorem 1 » et « Theorem 2 » des dossiers `hohmann_local_minimum/` et `global_monotonicity/` sont inversés par rapport à la numérotation de l'article. Par ailleurs, les dossiers `existence_uniqueness_minimizer/` et `curvature_sign_change_general_R/` contiennent des résultats qui ne sont pas présentés comme des théorèmes ou conjectures numérotés dans l'article publié. Avant de désigner un résultat comme « le théorème N de l'article », veuillez consulter [`STATUS.md`](STATUS.md) et [`docs/mathematical_conventions.md`](docs/mathematical_conventions.md).
+  **Note sur la numérotation des théorèmes :** les intitulés internes « Theorem 1 » et « Theorem 2 » des dossiers `hohmann_local_minimum/` et `global_monotonicity/` sont inversés par rapport à la numérotation de l'article. Par ailleurs, `existence_uniqueness_minimizer/` contient le théorème 3.24 de l'article, et `curvature_sign_change_general_R/` contient le théorème 5 (section 5.8). Avant de désigner un résultat comme « le théorème N de l'article », veuillez consulter [`STATUS.md`](STATUS.md) et [`docs/mathematical_conventions.md`](docs/mathematical_conventions.md).
 
 - **`2i-OTCA-C-v1.0-algorithm/`** — **2i-OTCA-C** (*Two-Impulse Orbital Transfer Cost Algorithm — Circular Case*), composant logiciel qui implémente la fonction de coût dans le cas circulaire, la réduction du domaine des angles admissibles rendue possible par le résultat démontré de monotonie, ainsi qu'une approximation rapide sous forme fermée, valable au voisinage du transfert de Hohmann. Son périmètre est limité au cas circulaire ; le README du dossier précise son champ d'application et ses exclusions.
 
-- **`2i-OTCA-C-v1.0-demo/`** — Démonstrateur HTML interactif bilingue (français/anglais), proposant des solutions calculées en direct, des vérifications indépendantes par la géométrie et la méthode de Lambert, ainsi qu'une animation de l'arc de transfert à vitesse képlérienne.
+- **`2i-OTCA-C-v1.0-demo/`** — Démonstrateur HTML interactif bilingue (français/anglais), proposant des solutions calculées en direct, des vérifications indépendantes par la géométrie et la méthode de Lambert, une animation de l'arc de transfert à vitesse képlérienne, ainsi qu'un guide de lecture illustré destiné aux non-spécialistes. Ce guide est également fourni en PDF, en français (`Guide_de_lecture_FR.pdf`) et en anglais (`Reading_Guide_EN.pdf`).
 
 - **[`docs/mathematical_conventions.md`](docs/mathematical_conventions.md)** — Référence commune aux notations et conventions mathématiques du dépôt.
+
+- **`SHA256SUMS.txt`** et **`verify_sha256.py`** — empreintes SHA-256 de tous les fichiers du dépôt, et script qui les contrôle ainsi que celles inscrites dans les certificats (`python3 verify_sha256.py`).
 
 - **[`docs/proof_dependencies.md`](docs/proof_dependencies.md)** — Carte des dépendances entre théorèmes, lemmes et hypothèses utilisées.
 
 ## Démonstrateur interactif
 
-Le [démonstrateur 2i-OTCA-C v1.0](https://k-f-research.github.io/two-impulse-transfer-cost-circular-orbits/2i-OTCA-C-v1.0-demo/index.html) s'utilise directement dans un navigateur récent, sans installation. Il permet d'explorer les solutions de transfert, de consulter les résultats théoriques et de parcourir la documentation des algorithmes.
+Le [démonstrateur 2i-OTCA-C v1.0](https://k-f-research.github.io/two-impulse-transfer-cost-circular-orbits/2i-OTCA-C-v1.0-demo/index.html) s'utilise directement dans un navigateur récent, sans installation. Il permet d'explorer les solutions de transfert, de consulter les résultats théoriques de parcourir la documentation des algorithmes et de lire un guide illustré de l'article, écrit pour les non-spécialistes.
 
 ## Périmètre et limites
 
@@ -85,7 +87,7 @@ Speyser, F. G., & Vyatkina, K. (2026). *Monotonicity, Convexity, and Curvature o
 
 **Logiciel — algorithme**  
 Speyser, F. G., & Vyatkina, K. (2026). *Two-Impulse Transfer Cost Between Circular Orbits* (Version v1.0) [Logiciel]. Zenodo.  
-[https://doi.org/10.5281/zenodo.24355454](https://doi.org/10.5281/zenodo.24355454)
+[https://doi.org/10.5281/zenodo.24355453](https://doi.org/10.5281/zenodo.24355453)
 
 ## Contact
 

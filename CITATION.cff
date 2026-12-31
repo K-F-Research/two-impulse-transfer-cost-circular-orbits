@@ -11,6 +11,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24354529"
     description: "Zenodo archive of the paper"
+  - type: doi
+    value: "10.5281/zenodo.24355453"
+    description: "Zenodo archive of the software and certificates"
 preferred-citation:
   type: article
   title: "Monotonicity, Convexity, and Curvature of the Optimal Two-Impulse Transfer Cost Between Circular Orbits"

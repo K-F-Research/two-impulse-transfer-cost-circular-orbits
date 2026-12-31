@@ -26,7 +26,7 @@ Choose a language above for the full project description, scope, repository map,
 
 - **Research:** existence and uniqueness of the minimizer, monotonicity, convexity, and curvature properties of the optimal transfer cost.
 - **Software:** the `2i-OTCA-C` reference algorithm for the circular-orbit case.
-- **Demonstrator:** an interactive bilingual (English/French) application with live calculations, geometry/Lambert cross-checks, and a Keplerian-speed animation of the transfer arc.
+- **Demonstrator:** an interactive bilingual (English/French) application with live calculations, geometry/Lambert cross-checks, a Keplerian-speed animation of the transfer arc, and an illustrated reading guide for non-specialists.
 - **Reproducibility:** proofs, computational certificates, theorem-status information, and documented proof dependencies.
 
 ## Important licensing information
