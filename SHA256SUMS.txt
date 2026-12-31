@@ -25,9 +25,9 @@ fb3208f6efb8f57600dca5c70468dec056a210a1ea69053f6b562e707c862434  2i-OTCA-C-v1.0
 02e05ffb59d54a9b65ac80b7b630835cff607300d59778a4aba0d98fcb99d0a2  2i-OTCA-C-v1.0-algorithm/Independent_comparison/plot_dv_curves.py
 455d9eba63c2003fd6ba3e6a82a8034691cff22225772684dce8c2c8d27e199d  2i-OTCA-C-v1.0-algorithm/Independent_comparison/scaling_check.py
 1fe3cee18dee95efd05fac69ba73c90bee999aefc8e24fee06d27965826cfb8a  2i-OTCA-C-v1.0-algorithm/Independent_comparison/vector_reconstruction.py
-5bc2d38fcbc904f909cc1be49b3e813bb3a564766a25ad6e3126ad5a803c78fc  2i-OTCA-C-v1.0-algorithm/docs_atbd/ATBD_2i-OTCA-C_budget_inversion_v2.0.pdf
-4240fd349fa954970116d58029fc818851dba3bf9933bc736303765f1f3f5f69  2i-OTCA-C-v1.0-algorithm/docs_atbd/ATBD_2i-OTCA-C_curvature_regime_v2.0.pdf
-0821c8f6da18e05799718eb9f1b7079c25d82b840141a4cbc87af2ac1cfe0618  2i-OTCA-C-v1.0-algorithm/docs_atbd/ATBD_2i-OTCA-C_surrogate_v2.0.pdf
+3b1cc2fa3b1bb21e14fc8af817afb11e0770ac87198025faa9f88fa75c0a3d9c  2i-OTCA-C-v1.0-algorithm/docs_atbd/ATBD_2i-OTCA-C_budget_inversion_v2.0.pdf
+e694c6b95a29c89310e32bdec69bea0459eef070c2b3c1ba5e9ea41b88806b89  2i-OTCA-C-v1.0-algorithm/docs_atbd/ATBD_2i-OTCA-C_curvature_regime_v2.0.pdf
+5daa4ec8117da621bb0d0ce200877d94bef7923fccfc9c416f26d461f71f63a0  2i-OTCA-C-v1.0-algorithm/docs_atbd/ATBD_2i-OTCA-C_surrogate_v2.0.pdf
 fbbc601ea53a26fdb19035d0ddc57d67d197f10bb97014cc1c5c85823409f6b7  2i-OTCA-C-v1.0-algorithm/docs_atbd/VERIFICATION_SUMMARY.md
 eaed0ddfeab74d2226aac0a7438828f1539a1b9aa5ccb8c643254692ac010e84  2i-OTCA-C-v1.0-algorithm/docs_atbd/module_theorem_correspondence.md
 c62fb2b0ed3b6efc4cb1dc418dd56df3e8bf2b07090adc83db361ffe7fbd7beb  2i-OTCA-C-v1.0-algorithm/docs_atbd/pytest_full_run_output.txt
@@ -63,7 +63,7 @@ ed6803c97894c61970a4f4fdcc16aad6a7510328c0dc00e6c819c59f38348ad0  2i-OTCA-C-v1.0
 36de59d00f810f28c62769e61fb748146e5b15a0fe267516869d5c47e84bb072  2i-OTCA-C-v1.0-algorithm/tests/test_surrogate_properties.py
 6377274ce9763d05c2f4a1784bdd13ed9fc4ca0ff68bcdf3e957fe8c30c5a48d  2i-OTCA-C-v1.0-demo/Guide_de_lecture_FR.pdf
 627bf9487ca02879aa215d445e8040a122627c5423532f9fd6b59fd34b51604d  2i-OTCA-C-v1.0-demo/Reading_Guide_EN.pdf
-9a4eb9cc3b59e3fef0845a6862f6ede0db3f2662bbfda77b21136992477f4224  2i-OTCA-C-v1.0-demo/index.html
+bc6b2af672a4770ff62fb0ae4cd7967f184ce571228f116e7166d247b9839744  2i-OTCA-C-v1.0-demo/index.html
 e4648663338fc8ff44577a96616018beecdb30bd4b2162196c7cc5bebdd8c5e2  2i-OTCA-C-v1.0-demo/otca.js
 00afa44074a36a1060082bf45a79b38d64d8ccfeb6a740fcbfc7ca7acf78ed94  assets/beyond_hohmann_600x600.gif
 30a979db8dae3ea03651ef16cb2dda11b18cbacdd3fb3c48e9de1462087053f7  assets/beyond_hohmann_600x600_light.gif
