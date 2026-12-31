@@ -2,8 +2,8 @@
 Copyright (c) 2026 - Frederic G. Speyser & Kseniya Vyatkina
 
 Note:
-Certified closure of the discriminant-non-vanishing step (Lemma 1.1 / Lemma 5.1
-in the manuscript): shows that Disc_rho F(t,w) never vanishes on the physical
+Certified closure of the discriminant-non-vanishing step (Lemma 1.1
+of theorem3_universal_convexity_proof.md; not needed by the article's proof): shows that Disc_rho F(t,w) never vanishes on the physical
 domain D = {t>1, 0<w<m(t)}, m(t)^2 = 2t^2/(t^2+1).
 
 Method (self-contained, reproducible end to end from the defining quartic

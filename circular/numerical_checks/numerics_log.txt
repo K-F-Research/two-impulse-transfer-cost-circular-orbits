@@ -1,0 +1,45 @@
+--- Table 4
+1.05 sign changes 1 phi_c 178.04221 p* 0.11249493 V''(pi-) -202.7264
+1.2 sign changes 1 phi_c 173.424489 p* 0.10578655 V''(pi-) -13.39479
+1.5 sign changes 1 phi_c 168.664876 p* 0.091362645 V''(pi-) -2.518404
+2.0 sign changes 1 phi_c 164.371052 p* 0.09423722 V''(pi-) -0.8636634
+3.0 sign changes 1 phi_c 157.409969 p* 0.13350803 V''(pi-) -0.3859221
+5.0 sign changes 1 phi_c 145.508441 p* 0.24343138 V''(pi-) -0.2255735
+10.0 sign changes 1 phi_c 125.947197 p* 0.49372566 V''(pi-) -0.1552036
+20.0 sign changes 1 phi_c 110.090916 p* 0.73368772 V''(pi-) -0.1280328
+100.0 sign changes 1 phi_c 95.3114052 p* 0.95396786 V''(pi-) -0.1065205
+1000.0 sign changes 1 phi_c 91.0376209 p* 0.99900743 V''(pi-) -0.09902135
+--- identity (dagger), R=2: z, V_z, V_zz, term1, term2, sum
+1 ['13130.559', '-3.326112e-9', '5.0658051e-13', '1.1470022', '-0.86027766', '0.28672452']
+90 ['1.0', '-0.22476193', '0.32902728', '1.3161091', '-0.89904771', '0.41706139']
+164.371051653747 ['0.018834909', '-9.6118415', '264.59444', '5.1731118', '-5.1731118', '1.6418239e-14']
+179 ['7.6158221e-5', '-140.01173', '908363.41', '69.189879', '-70.027194', '-0.8373146']
+--- Table 6
+theta = 179.0 deg
+  T    min over p 5.73756080010 | min over T 5.73756080010 | abs diff 1.6e-19
+  p    min over p 1.33332760650 | min over T 1.33332760650 | abs diff 2.4e-22
+  dv   min over p 0.284500727625 | min over T 0.284500727625 | abs diff 9.9e-32
+  vr1  min over p 0.00294545890994 | min over T 0.00294545890994 | abs diff 1.8e-20
+  vr2  min over p 0.00209298973783 | min over T 0.00209298973783 | abs diff 1.8e-20
+theta = 90.0 deg
+  T    min over p 3.09681452895 | min over T 3.09681452895 | abs diff 1.5e-19
+  p    min over p 1.19781715715 | min over T 1.19781715715 | abs diff 4.9e-20
+  dv   min over p 0.619765258913 | min over T 0.619765258913 | abs diff 9.9e-32
+  vr1  min over p 0.366478168715 | min over T 0.366478168715 | abs diff 3.0e-20
+  vr2  min over p 0.180745998594 | min over T 0.180745998594 | abs diff 4.1e-20
+theta = 15.628948346 deg
+  T    min over p 2.12962120809 | min over T 2.12962120809 | abs diff 3.6e-19
+  p    min over p 0.0942372201039 | min over T 0.0942372201039 | abs diff 2.2e-20
+  dv   min over p 1.76790499629 | min over T 1.76790499629 | abs diff 0.0
+  vr1  min over p 0.974670226305 | min over T 0.974670226305 | abs diff 9.6e-21
+  vr2  min over p 0.143735747550 | min over T 0.143735747550 | abs diff 1.2e-19
+--- dimensional examples, R=1.5
+15 deg: K phi^2 0.00624136 exact 0.00620515 | m/s: 6678 km 48.22  1 au 185.9
+5 deg: K phi^2 0.000693484 exact 0.000693017 | m/s: 6678 km 5.358  1 au 20.66
+--- Table 7: relative error of the quadratic surrogate, R=1.5 (percent)
+5 deg: 0.000256
+10 deg: 0.00399
+15 deg: 0.0193
+20 deg: 0.0572
+25 deg: 0.129
+30 deg: 0.243

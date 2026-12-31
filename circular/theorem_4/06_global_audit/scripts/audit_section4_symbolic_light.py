@@ -64,9 +64,9 @@ Cpt_hat_full = tCpthat/t
 Ctt_hat_full = tCtthat/t
 Cphiphi_hat = t*(1-t)*Ctt_hat_full + (1-2*t)/2*Cthat
 
-# PAS de cancel() sur le produit complet -- on construit la difference
-# brute, on la "together"-ise (mise au meme denominateur, sans factoriser),
-# puis on isole le numerateur et on l'expand (distribue, pas de GCD).
+# NO cancel() on the full product: the raw difference is built, put over a
+# common denominator with together() (without factoring), and its numerator is
+# isolated and expanded (distribution only, no GCD).
 diff_expr = tHhat_constructed - t*(Cphiphi_hat*Cpp_hat_full - t*(1-t)*Cpt_hat_full**2)
 print(f"diff_expr built: {time.time()-t0:.1f}s, ops={sp.count_ops(diff_expr)}", flush=True)
 logmem("diff_expr"); t0=time.time()
@@ -83,7 +83,7 @@ num_expanded = sp.expand(num)
 print(f"expand numerator: {time.time()-t0:.1f}s, ops={sp.count_ops(num_expanded)}", flush=True)
 logmem("expand"); t0=time.time()
 
-print(f"\nRESULTAT: numerateur == 0 : {num_expanded == 0}", flush=True)
+print(f"\nRESULT: numerator == 0 : {num_expanded == 0}", flush=True)
 if num_expanded != 0:
-    print("Residu (apres expand, PAS factorise) -- a examiner :")
+    print("Residual (after expand, NOT factored) -- to be examined:")
     print(num_expanded)

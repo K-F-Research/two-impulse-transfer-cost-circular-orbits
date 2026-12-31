@@ -28,8 +28,9 @@ stored objects, without rerunning the expensive resultant computations.
   self-contained script (no dependency on `Q_poly.txt`/`auxiliary_H_poly.txt`
   or the stored `.pkl` certificate data: it rebuilds everything from the
   defining quartic `F(t,w,rho)` alone) that performs the certified closure
-  of the discriminant-non-vanishing step (Lemma 1.1 / Lemma 5.1 of the
-  manuscript): factoring `Disc_rho F` and then the degree-490
+  of the discriminant-non-vanishing step (Lemma 1.1 of
+  `../theorem3_universal_convexity_proof.md`; the article no longer needs this
+  step, since Theorem 3.24 gives the branch directly): factoring `Disc_rho F` and then the degree-490
   discriminant-in-`w` of its degree-22/12 irreducible factor, certifying
   via `python-flint` ball arithmetic that only two real points `t>1` make
   that discriminant vanish, and confirming by high-precision (`mpmath`)

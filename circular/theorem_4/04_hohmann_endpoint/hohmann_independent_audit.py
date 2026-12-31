@@ -58,7 +58,7 @@ tCtthat = tS1tt/(2*sqrtS1) - t*S1t_hat**2/(4*S1_hat**sp.Rational(3,2)) \
 
 tHhat = (1-t)*tCtthat*tCpphat + (1-2*t)/2*Cthat*tCpphat - (1-t)*tCpthat**2
 
-print("Expressions reconstruites independamment (chemin de calcul propre, sans pickle).")
+print("Expressions rebuilt independently (own computation path, no pickle).")
 
 def run_certificate(dps_iv, dps_mp, n_a=100):
     mp.iv.dps = dps_iv
@@ -102,25 +102,25 @@ def run_certificate(dps_iv, dps_mp, n_a=100):
 
 results = {}
 for dps_iv, dps_mp in [(50,60), (80,90)]:
-    print(f"\n=== Certificat independant a dps_iv={dps_iv}, dps_mp={dps_mp} ===")
+    print(f"\n=== Independent certificate at dps_iv={dps_iv}, dps_mp={dps_mp} ===")
     res = run_certificate(dps_iv, dps_mp)
     results[dps_iv] = res
-    print(f"S1 (boite pleine) : {res['S1_full']}")
-    print(f"S2 (boite pleine) : {res['S2_full']}")
-    print(f"t*Cpp (boite pleine) : {res['tCpp_full']}")
+    print(f"S1 (full box): {res['S1_full']}")
+    print(f"S2 (full box): {res['S2_full']}")
+    print(f"t*Cpp (full box): {res['tCpp_full']}")
     print(f"G(t,-0.25) : {res['G_minus']}   G(t,+0.25) : {res['G_plus']}")
-    print(f"Pire sous-boite : a in [{mp.nstr(res['worst'][1],20)}, {mp.nstr(res['worst'][2],20)}]")
-    print(f"  t*Hhat lower bound (pire cas) : {mp.nstr(res['worst'][0], 40)}")
+    print(f"Worst sub-box: a in [{mp.nstr(res['worst'][1],20)}, {mp.nstr(res['worst'][2],20)}]")
+    print(f"  t*Hhat lower bound (worst case): {mp.nstr(res['worst'][0], 40)}")
     all_pos = all(r[4]>0 and r[5]>0 for r in res['rows'])
     all_above = all(r[2] > mp.mpf('1.0') for r in res['rows'])
-    print(f"S1,S2>0 sur les 100 sous-boites : {all_pos}")
-    print(f"t*Hhat > 1.0 sur les 100 sous-boites : {all_above}")
+    print(f"S1,S2>0 on the 100 sub-boxes: {all_pos}")
+    print(f"t*Hhat > 1.0 on the 100 sub-boxes: {all_above}")
 
-print("\n=== Comparaison de reproductibilite dps=50 vs dps=80 ===")
+print("\n=== Reproducibility comparison dps=50 vs dps=80 ===")
 w50 = results[50]['worst'][0]
 w80 = results[80]['worst'][0]
-print("Pire borne a dps=50:", mp.nstr(w50, 30))
-print("Pire borne a dps=80:", mp.nstr(w80, 30))
+print("Worst bound at dps=50:", mp.nstr(w50, 30))
+print("Worst bound at dps=80:", mp.nstr(w80, 30))
 print("Difference:", mp.nstr(abs(w50-w80), 15))
 
 # Write full table (100 rows) to a file with high precision
@@ -128,4 +128,4 @@ with open('/tmp/hohmann_audit_table.csv', 'w') as f:
     f.write("a_lo,a_hi,tHhat_lo,tHhat_hi,S1_lo,S2_lo\n")
     for r in results[80]['rows']:
         f.write(",".join(mp.nstr(x, 35) for x in r) + "\n")
-print("\nTable complete (dps=80) ecrite dans /tmp/hohmann_audit_table.csv")
+print("\nComplete table (dps=80) written to /tmp/hohmann_audit_table.csv")

@@ -13,7 +13,7 @@ re-read.
   `(t, w, rho)`, in plain-text term form, from which the resultant chain is
   built. (`auxiliary_H_poly.txt` is an internal auxiliary polynomial used at
   this stage of the derivation; it is unrelated to the curvature quantity
-  `H` used in `circular/inflection_uniqueness_R2/`, which is a different
+  `H` used in `circular/theorem_4/`, which is a different
   object in a different folder.)
 - `RH_exact_flint.pkl`, `RJ_exact_flint.pkl`, `G_exact_flint.pkl`,
   `A_exact_flint.pkl`, `B_exact_flint.pkl` -- the resultants, their gcd, and

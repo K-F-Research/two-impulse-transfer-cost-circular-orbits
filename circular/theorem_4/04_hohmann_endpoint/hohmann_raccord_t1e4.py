@@ -23,13 +23,16 @@
 
 import sympy as sp
 import mpmath as mp
-import pickle, json, hashlib, sys
+import pickle, json, hashlib, os, sys
 
 mp.iv.dps = 50
 mp.mp.dps = 60
 
 FROZEN_PATH = '/tmp/hohmann_FROZEN_v1.pkl'
 ARCHIVE_PATH = '/tmp/hohmann_full_mesh_archive.json'
+if not os.path.exists(ARCHIVE_PATH):  # mesh not run again: use the deposited archive
+    ARCHIVE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                '..', '05_upper_bridge', 'hohmann_full_mesh_archive.json')
 T_JUNCTION = mp.mpf('1e-4')
 SECURITY_EPS = mp.mpf(10) ** (-40)
 

@@ -98,7 +98,7 @@ def C_second(S1, S2, q, r):
     for S, u in ((S1, u1), (S2, u2)):
         Sq = _cdiff(S, q)
         Sr = _cdiff(S, r)
-        Sqr = _cdiff(Sq, r)   # derive la version DEJA annulee de Sq, pas S brut
+        Sqr = _cdiff(Sq, r)   # differentiates the ALREADY cancelled Sq, not the raw S
         result += Sqr/(2*u) - Sq*Sr/(4*S*u)
     return result
 

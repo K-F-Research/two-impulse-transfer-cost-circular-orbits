@@ -41,7 +41,7 @@ def parse_poly_t_w_rho(path):
     return terms
 
 Qterms = parse_poly_t_w_rho('Q_poly.txt')
-Hterms = parse_poly_t_w_rho('H_poly.txt')
+Hterms = parse_poly_t_w_rho('auxiliary_H_poly.txt')
 
 ctx3 = flint.fmpq_mpoly_ctx.get(('t','w','rho'), 'lex')
 

@@ -4,7 +4,7 @@ Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 
 **Scope:** cross-cutting checks that span the whole of `theorem_4`
 rather than any single region: consistency of sign conventions and
-variable-transformation factors across all six regions, a symbolic
+variable-transformation factors across all regions, a symbolic
 re-verification of one derivation step flagged as numerically heavy,
 and an independent re-certification of one region's archived interval
 data from its own frozen inputs.
@@ -54,10 +54,9 @@ data from its own frozen inputs.
 These four checks are consistency and re-certification audits of
 specific, already-certified pieces of the proof; they are not a
 substitute for, and do not themselves perform, an independent review
-of the proof by a party other than its authors. See
-`global_coverage_summary.md` in this same directory for the explicit
-statement of what remains to be done before the proof can be
-considered independently audited in that sense.
+of the proof by a party other than its authors. The scripts, archived data
+and logs are provided so that readers can carry out such a review; see also
+`global_coverage_summary.md` in this same directory.
 
 ## How to reproduce
 
@@ -68,11 +67,11 @@ python3 scripts/audit_section4_symbolic_light.py
 python3 scripts/audit_hohmann_archive.py
 ```
 
-`audit_hohmann_archive.py` depends on the archived interval data and
-frozen symbolic expressions produced in `05_upper_bridge/`; the paths
-it reads are set at the top of the script and should be adjusted to
-the local checkout if they do not already point to that region's
-archived files. Dependencies: `sympy`, `mpmath`.
+`audit_hohmann_archive.py` reads the archived mesh of `05_upper_bridge/` and
+the symbolic expressions written by
+`04_hohmann_endpoint/hohmann_build_Rta.py`; run that script first.
+`audit_transformations_R2.py` and `audit_section4_symbolic_light.py` can take
+several minutes. Dependencies: `sympy`, `mpmath`.
 
 ## Copyright
 

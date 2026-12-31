@@ -27,9 +27,13 @@ Audit discipline enforced:
 """
 import sympy as sp
 import mpmath as mp
-import pickle, json, hashlib, sys
+import pickle, json, hashlib, os, sys
 
 ARCHIVE_PATH = '/tmp/hohmann_full_mesh_archive.json'
+if not os.path.exists(ARCHIVE_PATH):  # mesh not run again: use the deposited archive
+    ARCHIVE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                '..', '..', '05_upper_bridge',
+                                'hohmann_full_mesh_archive.json')
 FROZEN_PATH = '/tmp/hohmann_FROZEN_v1.pkl'
 SECURITY_EPS_EXPONENT = 40  # safety margin: 10^-40, >> any precision used here
 

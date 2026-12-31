@@ -3,7 +3,7 @@
   "theorem": "Theorem 4",
   "model": "R=2",
   "region_id": "03_central_mesh",
-  "status": "closed_pending_independent_audit",
+  "status": "closed",
   "domain": {
     "parameter": "w",
     "definition": "w := sqrt(p)",
@@ -22,19 +22,19 @@
     "K_1_certified": {
       "status": "verified",
       "method": "Krawczyk interval test on a box of half-width 1e-7 around a Newton-refined root, with the preconditioner Y=J0^-1 itself certified non-singular by an interval enclosure of det(Y) strictly separated from 0",
-      "script": "mesh_certificate_R2_v6.py",
+      "script": "mesh_certificate_R2.py",
       "result": "Krawczyk re-check at eps=1e-7: True; |det(J0)| ~ 2.07e4 (diagnostic); det(Y) interval strictly separated from 0 (certificate)"
     },
     "H_negative_down_walk": {
       "status": "verified",
       "method": "interval arithmetic (mpmath mp.iv): per-tile mean-value enclosure of H with certified Taylor remainder, interval-Newton branch root, explicit S1>0/S2>0 checks, tile-to-tile continuity by enclosure intersection",
-      "script": "mesh_certificate_R2_v6.py",
+      "script": "mesh_certificate_R2.py",
       "result": "2052 tiles from the K_1 edge down to w=0.15, constant sign H<0 throughout, 2051 boundary checks all passed"
     },
     "H_positive_up_walk": {
       "status": "verified",
       "method": "same method as above",
-      "script": "mesh_certificate_R2_v6.py",
+      "script": "mesh_certificate_R2.py",
       "result": "3090 tiles from the K_1 edge up to w=1.144701, constant sign H>0 throughout, 3089 boundary checks all passed"
     },
     "unique_sign_change": {
@@ -44,16 +44,16 @@
     "S1_S2_positive_every_tile": {
       "status": "verified",
       "method": "explicit interval check on the full box of every tile (not only implicit via a sqrt exception)",
-      "script": "mesh_certificate_R2_v6.py",
+      "script": "mesh_certificate_R2.py",
       "result": "5460 checks passed, 0 failed, across both walks"
     },
     "junction_with_02_lower_bridge": {
       "status": "verified",
-      "note": "02_lower_bridge's domain is [0.00015, 0.15] (H<0, closed at both ends); this region's DOWN walk is certified down to exactly w=0.15 with H<0 throughout. The two regions meet at w=0.15 under the same definition of H; see proof/central_mesh_proof.md, Section 6."
+      "note": "02_lower_bridge's domain is [0.00015, 0.15] (H<0, closed at both ends); this region's DOWN walk is certified down to exactly w=0.15 with H<0 throughout. Branch identity at w=0.15 is certified by junction_w015_R2.py (2026-12-30). The two regions meet at w=0.15 under the same definition of H; see central_mesh_proof.md, Section 6."
     },
     "junction_with_05_upper_bridge": {
       "status": "verified",
-      "note": "certified in theorem_4/05_upper_bridge's own certificate (junction J_UPPER_BRIDGE_CENTRAL_MESH, script hohmann_central_join.py): non-empty overlap of the p-boxes and phi-boxes at the shared boundary w=1.144701 between this region's last UP-walk tile and 05_upper_bridge's last tile, with strict sign of C_pphi on the overlap giving uniqueness of phi at fixed p, and existence certified on both sides for every p in the overlap. Not re-derived here; see theorem_4/05_upper_bridge/certificate/upper_bridge_certificate.json."
+      "note": "certified in theorem_4/05_upper_bridge's own certificate (junction J_UPPER_BRIDGE_CENTRAL_MESH, script hohmann_central_join.py): non-empty overlap of the p-boxes and phi-boxes at the shared boundary w=1.144701 between this region's last UP-walk tile and 05_upper_bridge's last tile, with strict sign of C_pphi on the overlap giving uniqueness of phi at fixed p, and existence certified on both sides for every p in the overlap. Not re-derived here; see theorem_4/05_upper_bridge/upper_bridge_certificate.json."
     }
   },
   "method": {
@@ -67,25 +67,26 @@
     "theorem_4/05_upper_bridge (shares the junction point w=1.144701, certified in 05_upper_bridge's own certificate)"
   ],
   "artifacts": {
-    "proof": "proof/central_mesh_proof.md",
+    "proof": "central_mesh_proof.md",
     "scripts": [
       {
-        "file": "scripts/mesh_certificate_R2_v6.py",
-        "sha256": "089ac5496acf300b81bbf8d24a07904115e5efa111ca501a823110cbebc5cd10",
+        "file": "mesh_certificate_R2.py",
+        "sha256": "bb84dc3b5029275ab1c34a94b61e59840200263e14f7662aa0e3d5f0ff46ce2e",
+        "sha256_note": "SHA-256 of the deposited script. The value recorded before 2026-12-30 (089ac5496acf300b81bbf8d24a07904115e5efa111ca501a823110cbebc5cd10) did not correspond to the deposited file. The deposited script was run again from a clean start on 2026-12-30: its log is identical to the archived one, except for the elapsed times and the names of the checkpoint files.",
         "role": "builds the adaptive mesh in both directions from the Krawczyk-certified K_1 box and certifies the sign of H on every tile"
       }
     ],
     "archive": {
-      "file": "archive/mesh_certificate_R2_v6_log.txt",
+      "file": "mesh_certificate_R2_log.txt",
       "sha256": "6ee71ef078e4cc16e983f27e9fded08d368c991a3c5addf44ac40f9af4a68f84",
       "role": "complete execution trace of the Krawczyk certificate and both walks"
     },
     "readme": {
       "file": "README.md",
-      "sha256": "09e665804b20b1a795e865cde8fa7150bb4acaecce41622faa7d662016404208"
+      "sha256": "44252f233c22813a1f7f0a336e756851b3640a57ab705f4108709766bd295a66"
     },
     "proof_document": {
-      "file": "proof/central_mesh_proof.md",
+      "file": "central_mesh_proof.md",
       "sha256": "157eb01eba1c46528b3829defe1a05666ebaf38062e5368a81ad7d06426c99df"
     }
   },
@@ -115,7 +116,7 @@
     "mp_iv_dps": 50
   },
   "auditor": {
-    "status": "pending",
+    "status": "open_to_independent_review",
     "path": null
   },
   "provenance": {
@@ -124,8 +125,8 @@
       "sympy": "1.14.0",
       "mpmath": "1.3.0"
     },
-    "certificate_file": "03_central_mesh/certificate/central_mesh_certificate.json",
+    "certificate_file": "03_central_mesh/central_mesh_certificate.json",
     "certificate_sha256_note": "computed over this file with this field set to the empty string, then inserted below",
-    "certificate_sha256": "6b6797386da0110ce5baace6c4eee70a53ddcbf88930ef6bcb9edcfa4d0fa185"
+    "certificate_sha256": "ea250fbd918197dd62f024b9cf1bb6cfb9f266c6902cdebdfeae84c46625b047"
   }
 }

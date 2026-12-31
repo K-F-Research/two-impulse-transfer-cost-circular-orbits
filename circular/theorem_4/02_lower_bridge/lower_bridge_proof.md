@@ -19,7 +19,7 @@ a different quantity from the `w := R^(-1/2)` used in
 
 The branch parameter `x(s) = -1 + s^2*Y(s)` and the function
 `P(s) := s^6*H(s^2, x(s))` are defined exactly as in
-`01_lower_endpoint/proof/lower_endpoint_sign_conclusion.md`, Sections 1
+`01_lower_endpoint/lower_endpoint_sign_conclusion.md`, Sections 1
 and 5, and reuse the same pickled symbolic form of `P`
 (`P_built.pkl`), so the two regions certify the same underlying
 quantity.
@@ -103,7 +103,7 @@ construction of `S1`, `S2`, `P`, `G`:
     re-evaluated values satisfy every criterion and match the archived
     values within serialization tolerance (`1e-30`).
 
-Both audits pass on the archive at `archive/lower_bridge_archive.json`:
+Both audits pass on the archive at `lower_bridge_archive.json`:
 level 1 and level 2 each report 464/464 tiles and 463/463 stitchings
 passing, with 0 violation and 0 archive/re-evaluation discrepancy.
 

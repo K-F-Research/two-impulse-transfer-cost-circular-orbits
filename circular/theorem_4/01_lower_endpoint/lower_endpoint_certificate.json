@@ -3,7 +3,7 @@
   "theorem": "Theorem 4",
   "model": "R=2",
   "region_id": "01_lower_endpoint",
-  "status": "closed_pending_independent_audit",
+  "status": "closed",
   "domain": {
     "parameter": "s",
     "definition": "s := sqrt(p)",
@@ -11,7 +11,7 @@
     "upper": "0.00015",
     "lower_open": true,
     "upper_open": false,
-    "note": "s is local to this region's construction and is consistent with the project-wide convention w := sqrt(p) documented in docs/mathematical_conventions.md (shared with inflection_uniqueness_R2, universal_convexity_z, curvature_sign_change_general_R). It is NOT the w := R^(-1/2) used in theorem_4/05_upper_bridge's certificate; see proof/lower_endpoint_sign_conclusion.md, Section 1."
+    "note": "s is local to this region's construction and is consistent with the project-wide convention w := sqrt(p) documented in docs/mathematical_conventions.md (shared with inflection_uniqueness_R2, universal_convexity_z, curvature_sign_change_general_R). It is NOT the w := R^(-1/2) used in theorem_4/05_upper_bridge's certificate; see lower_endpoint_sign_conclusion.md, Section 1."
   },
   "definitions": {
     "branch_parameter": "x(s) = -1 + s^2 * Y(s)",
@@ -63,7 +63,7 @@
     "H_negative": {
       "status": "verified",
       "method": "analytic (Taylor-Lagrange), not interval arithmetic",
-      "proof": "proof/lower_endpoint_sign_conclusion.md",
+      "proof": "lower_endpoint_sign_conclusion.md",
       "result": "H(s^2,x(s)) = P(s)/s^6 < 0 for every s in (0, 0.00015], from P(0)=P'(0)=0 and P''<0 on the certified rectangle"
     }
   },
@@ -75,8 +75,13 @@
   },
   "dependencies": [],
   "artifacts": {
-    "proof": "proof/lower_endpoint_sign_conclusion.md",
+    "proof": "lower_endpoint_sign_conclusion.md",
     "scripts": [
+      {
+        "file": "scripts/build_F0_dummy.py",
+        "sha256": "6f3fbe0e99a11d427e95ca427f890a76136140b9b3c72d3b3a411267e4a32853",
+        "role": "builds F0 = s^4*H, the input of build_P.py, and compares it with the primitive cost function"
+      },
       {
         "file": "scripts/build_P.py",
         "sha256": "14bbf4483ab8bd369ee49cb0295b7b9ae75a033302266c6affca4ee70a4b8414",
@@ -121,11 +126,11 @@
     "all_scripts_re_executed": true,
     "readme": {
       "file": "README.md",
-      "sha256": "30f7e952ea0724f9e0d3c59c99afcb60e744ea9196d164d5a8911d2acdb3837e"
+      "sha256": "55f412cd80a429597d3e898e520adb2e967cfcb6f056425b1688e9150aac9dd4"
     }
   },
   "auditor": {
-    "status": "pending",
+    "status": "open_to_independent_review",
     "path": null
   },
   "provenance": {
@@ -134,8 +139,8 @@
       "sympy": "1.14.0",
       "mpmath": "1.3.0"
     },
-    "certificate_file": "01_lower_endpoint/certificate/lower_endpoint_certificate.json",
+    "certificate_file": "01_lower_endpoint/lower_endpoint_certificate.json",
     "certificate_sha256_note": "computed over this file with this field set to the empty string, then inserted below",
-    "certificate_sha256": "4b790e3954f1e27cbdd0c256333f7b223f51aa9bf3a90573ce511b05fc869be6"
+    "certificate_sha256": "90e81f7aa3c0973f3fabc9e6edbd3072ef5277b6be5b0d7c97af9d857b32df76"
   }
 }

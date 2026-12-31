@@ -1,5 +1,9 @@
 # Theorem 3 -- Universal Strict Convexity in the Reciprocal-Angle Variable
 
+> **Where to start.** `certificate/` reproduces all computations of the proof given in the article (Sections 5.1-5.5) from
+> the cost function, in one to two minutes. `certificate_data/` and `derivation_scripts/` belong to an equivalent
+> formulation in another variable.
+
 Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 
 ## What this folder contains
@@ -10,11 +14,11 @@ the angular deviation from the Hohmann angle), is **strictly convex on the
 entire physical domain, for every radius ratio R>1** -- not only near the
 Hohmann angle, and not only for a specific ratio.
 
-This is logically independent of, and stronger in scope than, the local
-curvature result established for the single ratio R=2 in
-`circular/theorem_4/`: that result concerns curvature in the
-angle phi itself, which does change sign at R=2, while this one concerns
-curvature in z, which does not change sign for any R>1. The two results
+This is distinct from the
+angular results of Theorems 4 and 5 (`circular/theorem_4/`,
+`circular/curvature_sign_change_general_R/`): they concern curvature in the
+angle phi itself, which changes sign exactly once for every R>1, while this one concerns
+curvature in z, which does not change sign for any R>1. These results
 describe two different functions of the same physical transfer cost and do
 not contradict one another.
 
@@ -26,9 +30,6 @@ by isolating the real roots of a degree-1807 resultant with certified
 ball-arithmetic (an exact method, not a floating-point heuristic) combined
 with a topological continuity argument.
 
-`verify_convexity_independent.py` is an independent numerical verification
-verification script (see below).
-
 ## Status
 
 - **Scientific status:** `PROVEN -- COMPUTATIONALLY CERTIFIED`. Every step
@@ -36,14 +37,14 @@ verification script (see below).
   root isolation, a rational-arithmetic positivity certificate) or a
   standard topological continuity argument -- no step depends on a
   numerical approximation as its underlying justification.
-- **Reproducibility status:** `PARTIALLY REPRODUCED`. See below.
+- **Reproducibility status:** `REPRODUCED` (`certificate/`).
 
 ## Reproducibility note
 
-The proof document above is complete and self-contained: every step is an
-exact algebraic argument (resultants, modular reduction, a rational-arithmetic
-positivity certificate, certified root isolation, and a standard topological
-continuity argument), and nothing in its logical chain is missing.
+The complete proof is that of the article (Sections 5.1-5.5), reproduced by
+`certificate/`. The proof document of this folder is an earlier version of the
+same argument: it does not treat the line `w=1`, settled by Lemma 5.4a of the
+article.
 
 The raw polynomial certificate data behind Sec. 4's resultant chain is
 included in this repository (`certificate_data/`) and has been used for a
@@ -70,25 +71,35 @@ definitions, directly confirm the theorem's content:
    on the resulting non-uniform grid (3184 interior checks, zero sign
    violations).
 
-The status below remains `PARTIALLY REPRODUCED` rather than `REPRODUCED`,
-because the single most expensive step of the original chain (the
-resultant producing `RJ`) was not rerun from scratch -- not because the
-certificate data was unavailable or unverified.
+The single most expensive step of that older chain (the resultant producing
+`RJ`) was not rerun from scratch. This does not affect the theorem: the scripts
+of `certificate/` rerun the article's proof entirely.
 
 ## Notation used in this folder
 
 `R := r2/r1`, `t := sqrt(R)`, `phi := pi - Delta_theta` (consistent with
 `docs/mathematical_conventions.md`). The variable `z := cot^2(phi/2)` is
 specific to this folder and to `circular/theorem_4/`; see
-`docs/mathematical_conventions.md` for the flagged collision with the
-unrelated `z := sqrt(p)` used in `circular/existence_uniqueness_minimizer/`.
+`docs/mathematical_conventions.md`. `circular/existence_uniqueness_minimizer/`
+uses `z` for `sqrt(p)` in one of its proofs, an unrelated meaning.
 
 ## Reproduction
+
+```
+cd certificate
+pip install sympy python-flint
+python3 theorem3_01_build_Q.py .
+python3 theorem3_02_close_proof.py .
+```
+
+One to two minutes in total. See `certificate/README.md`.
+
+Separate numerical check, not part of the proof (requires `numpy`, `scipy`,
+`sympy`):
 
 ```
 python3 verify_convexity_independent.py
 ```
 
-Requires `numpy`, `scipy`, and `sympy`. Expected output: zero F4
-positivity violations over 2000 sample points, and zero convexity
-violations over 3184 checked points.
+Expected output: `F4>0` at 2000 sample points and no convexity violation over
+3184 checked points.

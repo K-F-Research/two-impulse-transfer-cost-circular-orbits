@@ -1,5 +1,10 @@
 # Theorem 3 -- Universal Strict Convexity of the Optimized Transfer Cost in z = cot^2(phi/2)
 
+> **Status of this document.** The complete proof is that of the article (Sections 5.1-5.5), with the scripts of
+> `certificate/`. Secs. 1-4 below do not treat the factor `(w-1)^6` of `Res_rho(F,Q)`, which vanishes inside the
+> domain; this case is settled by Lemma 5.4a of the article. "Theorem 1" and "Theorem 2" below follow the
+> folder numbering, which is swapped with respect to the article (see `docs/mathematical_conventions.md`).
+
 Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 
 *Scope note: this document presents, as a single self-contained argument,
@@ -31,10 +36,9 @@ theorem's conclusion itself -- strict convexity of V(z) -- has been
 independently confirmed by directly minimizing the transfer cost over p at
 8 radius ratios and 400 angles each (3184 interior convexity checks on the
 induced z-grid), finding zero violations. See "Reproduction" below.
-Reproducibility status is `PARTIALLY REPRODUCED`, reflecting that the most
-expensive single step of the chain was not rerun from scratch, while the
-rest of the chain -- including the specific algebraic fact Sec. 4's
-argument turns on -- was independently and exactly reproduced.*
+The most expensive single step of this older chain was not rerun from
+scratch. The article's proof is rerun entirely by `certificate/`
+(status `REPRODUCED`).*
 
 ---
 
@@ -52,19 +56,18 @@ of Theorem 2, re-parametrized in z instead of phi).
 > t > 1 -- not merely in a neighborhood of the Hohmann point (z -> infinity,
 > phi -> 0), and not merely for a special value of R such as R=2.
 
-This is a **different and stronger** statement than the local curvature
-result proven for R=2 alone (Theorem 4, `inflection_uniqueness_R2/`), which
-concerns the curvature **in phi**, and which does change sign at R=2.
+This is a **different** statement from the angular curvature
+results of Theorem 4 (R=2, `theorem_4/`) and Theorem 5 (every R>1,
+`curvature_sign_change_general_R/`), which concern the curvature **in phi**;
+that curvature changes sign exactly once.
 There is no contradiction between the two: they are statements about two
 different functions of the same physical quantity -- V as a function of
-phi, versus V as a function of z. The second is both uniform in R and
-stronger where it applies, but it does not replace the first, which remains
-a correct and useful statement about the phi-parametrization specifically.
+phi, versus V as a function of z. Neither replaces the other.
 
 ## 1. Setting and the physical domain
 
 **Variables.** t := sqrt(R) > 1, w := sqrt(p) > 0,
-rho := sqrt(S2/S1) in (0,1), where S1, S2 are the squared per-impulse costs
+rho := (sqrt(S1)-sqrt(S2))/(sqrt(S1)+sqrt(S2)) in (0,1), where S1, S2 are the squared per-impulse costs
 of Theorem 2 (Sec. 1 of that proof). z := cot^2(phi/2).
 
 **Physical domain D.** t > 1, 0 < w < m(t), where
@@ -266,8 +269,8 @@ floating-point evaluation produced an apparently enormous count of sign
 changes in a narrow window -- a result immediately recognizable as
 impossible, since a degree-1807 polynomial cannot have more real roots than
 its degree, in total, let alone within one narrow sub-window. This was
-traced to catastrophic cancellation among coefficients spanning roughly
-10^340 in magnitude, and resolved by switching to certified interval
+traced to catastrophic cancellation among nonzero coefficients spanning about
+150 orders of magnitude, and resolved by switching to certified interval
 arithmetic, which isolates each real root with a guaranteed error bound
 rather than relying on floating-point sign evaluation.
 

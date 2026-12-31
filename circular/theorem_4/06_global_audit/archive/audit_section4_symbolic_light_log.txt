@@ -1,14 +1,14 @@
-pieces: 0.5s
-[pieces] peak RSS so far: 53 MB
-Ghat etc: 0.0s
-[Ghat] peak RSS so far: 53 MB
+pieces: 3.1s
+[pieces] peak RSS so far: 66 MB
+Ghat etc: 0.5s
+[Ghat] peak RSS so far: 66 MB
 diff_expr built: 0.0s, ops=3883
-[diff_expr] peak RSS so far: 54 MB
-together: 0.2s, ops=4531
-[together] peak RSS so far: 54 MB
+[diff_expr] peak RSS so far: 66 MB
+together: 1.0s, ops=4531
+[together] peak RSS so far: 66 MB
 fraction split: 0.0s, num_ops=4254
-[fraction] peak RSS so far: 54 MB
-expand numerator: 174.2s, ops=0
-[expand] peak RSS so far: 730 MB
+[fraction] peak RSS so far: 66 MB
+expand numerator: 695.5s, ops=0
+[expand] peak RSS so far: 739 MB
 
-RESULTAT: numerateur == 0 : True
+RESULT: numerator == 0 : True

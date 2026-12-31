@@ -26,7 +26,7 @@
 # Uniqueness at fixed p, combined with existence on both sides, forces
 # the two roots to be the same physical (p, phi) point.
 
-import pickle, json, sys, hashlib
+import pickle, json, os, sys, hashlib
 import sympy as sp
 import mpmath as mp
 
@@ -34,6 +34,9 @@ mp.iv.dps = 50
 mp.mp.dps = 60
 
 ARCHIVE_PATH = '/tmp/hohmann_full_mesh_archive.json'
+if not os.path.exists(ARCHIVE_PATH):  # mesh not run again: use the deposited archive
+    ARCHIVE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                'hohmann_full_mesh_archive.json')
 FROZEN_PATH = '/tmp/hohmann_FROZEN_v1.pkl'
 SECURITY_EPS_EXPONENT = 40
 

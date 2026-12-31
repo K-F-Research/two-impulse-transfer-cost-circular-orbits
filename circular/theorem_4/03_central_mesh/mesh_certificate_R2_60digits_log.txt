@@ -1,0 +1,33 @@
+Refined root: p_c = 0.09423722010385841476389737743468503301689308134553207819193657545625196  phi_c = 2.868816046323559482640495733424796534398276027069508719112815867554355  w_c = 0.3069808139018763087165915174158137765457120267970396365658715141333508
+
+Krawczyk preconditioner J0 = [ 69.81769028696128312759723206478927145132823701306334733986169055893664   51.34829290382722876037093150155331069346179621465107655350181807512798]
+[-14007.97976975296016367477885007384091212968641072900579202628041250002  -10598.51491427707213512551590952101163274509842108302499520645345559692]
+det(J0) = -20677.98357857533330985899235972513976405984674641466998050438129376169  |det(J0)| = 20677.98357857533330985899235972513976405984674641466998050438129376169
+Krawczyk preconditioner non-singular (|det(J0)| > 0.000001): PASS (floating-point diagnostic only -- see the interval certificate below)
+det(Y) interval = [-0.000048360614863632547536385818092379614675733052428565603406482578215, -0.000048360614863632547536385818092379614675733052428565603406482274357]  (Y = J0^-1, the preconditioner used)
+Preconditioner Y=J0^-1 non-singular (interval certificate, det(Y) strictly separated from 0): PASS
+
+Krawczyk re-check at eps=1e-7: True
+K_1 (rebuilt, eps=1e-7) edges: w_lo=0.3069806510252045425548043880936458234726070408194676194796321137583505  w_hi=0.3069809767784616564609118104680505581404820329209391629418495278850176
+
+Walking DOWN from K_1 edge to w=0.15 ...
+  tiles=2052, signs={-1}, time=442.4s, H range=[-578.556,-4.05326e-5], boundary_checks=2051
+[CHECKPOINT] DOWN walk saved to /tmp/mesh_certificate_R2_60digits_checkpoint_down.pkl
+
+Walking UP from K_1 edge to w=1.144701 ...
+  tiles=3090, signs={1}, time=600.3s, H range=[4.05324e-5,8.59569], boundary_checks=3089
+[CHECKPOINT] UP walk saved to /tmp/mesh_certificate_R2_60digits_checkpoint_up.pkl
+
+=== SUMMARY ===
+Exactly one sign change confirmed (inside K_1), consistent with the proof document.
+Tile-to-tile branch continuity certified throughout both walks (fix C): 5140 boundary checks, all passed (else RuntimeError would have aborted).
+All point-values (Cp0, H0, F0) interval-evaluated end-to-end (fix B).
+mp.iv.dps = 60 (fix A).
+S1,S2 > 0 explicitly checked on EVERY tile (fix D): 5460 passed, 0 failed (failed tiles were rescaled/retried, not silently accepted).
+Krawczyk preconditioner det(J0) = -20677.98357857533330985899235972513976405984674641466998050438129376169, |det(J0)| = 20677.98357857533330985899235972513976405984674641466998050438129376169 (fix E v3, floating-point diagnostic only).
+Krawczyk preconditioner det(Y) interval = [-0.000048360614863632547536385818092379614675733052428565603406482578215, -0.000048360614863632547536385818092379614675733052428565603406482274357] (fix F v4, interval certificate of non-singularity for the preconditioner actually used Y=J0^-1): PASS.
+mp.mp.dps = 70 > mp.iv.dps = 60 (fix G v4: mp.mpf(endpoint) conversions without loss of precision).
+Taylor remainder (Hp_mag, Hphi_mag, remainder) computed entirely in mp.iv directed-rounding arithmetic, exact final extraction (fix H v5).
+Disk checkpointing per half-mesh (DOWN then UP), automatically re-read on restart (fix I v6).
+
+Result saved to mesh_certificate_R2_60digits_result.pkl

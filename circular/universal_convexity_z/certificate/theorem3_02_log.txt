@@ -1,0 +1,26 @@
+[    0.0s] Res_rho(F,N_rho) = 2304 [('2*t^2*w - 3*t^2 + 2*t*w - 3*t + 2*w', 2), ('t^2*w^2 - 2*t^2 + w^2', 2), ('t + 1', 6), ('t - 1', 8), ('t', 10)]
+[    9.7s] Res_rho(F,Q): 22245 terms, degrees (264, 128, 0)
+[   10.0s] Res_rho(F,Q) = -2176782336 [('t^2 + 2', 1), ('2*t^2 + 1', 1), ('poly(740 terms, degrees (39, 24, 0))', 1), ('w - 1', 6), ('t - w', 6), ('t^2*w^2 - 2*t^2 + w^2', 6), ('t + 1', 14), ('2*t^2*w - 3*t^2 + 2*t*w - 3*t + 2*w', 14), ('t - 1', 26), ('poly(9 terms, degrees (3, 2, 0))', 33), ('t', 36)]
+[   10.0s] Big: 740 terms, degrees (39, 24, 0)
+[   71.1s] disc = Res_w(Big, dBig/dw): degree 1807
+[   82.9s] multiplicity of t=1 in disc: [158] ; real roots t>1: [('1.22474487139', 3, 'deg 2'), ('1.45132372934', 2, 'deg 370'), ('3.53240045111', 2, 'deg 370')]
+[   82.9s] Big(t,0): degree 39 roots t>1: [('1.22474487139', 2)]
+[   82.9s] Res_w(Big,Delta): degree 126 roots t>1: [('1.48023684063', 1)]
+[   83.0s] t near 1.451323729 : Big != 0 on 0<=w<=m(t): (39, {1})
+[   83.0s] t near 3.532400451 : Big != 0 on 0<=w<=m(t): (29, {1})
+[   83.0s] t near 1.480236841 : Big != 0 on 0<=w<=m(t): (39, {1})
+[   83.0s] interval (1.000000, 1.224745): at t0=139/125, zeros of Big in (0,m): 2 ['0.22003954', '0.28980772']
+[   83.0s] interval (1.224745, 1.451324): at t0=669/500, zeros of Big in (0,m): 0 []
+[   83.0s] interval (1.451324, 1.480237): at t0=733/500, zeros of Big in (0,m): 0 []
+[   83.0s] interval (1.480237, 3.532400): at t0=1253/500, zeros of Big in (0,m): 0 []
+[   83.0s] interval (3.532400, inf): at t0=1133/250, zeros of Big in (0,m): 0 []
+[   83.0s] t=sqrt(3/2): Big(t,0), dBig/dw(t,0) contain 0: True True ; coefficient of w^2: 4.3988831e+10
+[   83.0s]    Big(t,w)/w^2 has constant sign on 0<=w<=m(t): {1}
+[   83.3s] t0=139/125, w=0.22003954: unique common root rho_c=2.965039071, N_rho(rho_c)=-4.0877543
+[   83.5s] t0=139/125, w=0.28980772: unique common root rho_c=0.5231861595, N_rho(rho_c)=-1.0944124
+[   83.5s] F(t,1,rho) = 1 [('poly(14 terms, degrees (5, 0, 2))', 1), ('rho + 1', 2), ('t', 2), ('t - 1', 3)]
+[   83.5s] Q(t,1,rho) = 1 [('poly(51 terms, degrees (25, 0, 1))', 1), ('rho + 1', 2), ('t + 1', 5), ('t + 2', 6), ('t - 1', 22)]
+[   83.5s] w=1: common roots other than rho=-1 require t in [] (t>1)
+[   83.5s] Big(t,1)=0 for t>1: []
+[   83.6s] witness t=2, w=1/2: rho*=0.51823598, Q=-6.984e+22
+[   83.6s] DONE

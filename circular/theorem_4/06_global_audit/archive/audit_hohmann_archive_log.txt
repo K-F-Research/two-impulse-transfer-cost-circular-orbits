@@ -1,5 +1,5 @@
 
-=== AUDIT INDEPENDANT a dps=50 ===
+=== INDEPENDENT AUDIT at dps=50 ===
   dps: 50
   frozen_sha256_match: True
   n_tiles_total: 98
@@ -13,7 +13,7 @@
   worst_Ga_inf: 2.277982936620297
   worst_tH_inf: 0.05516878145375071
 
-=== AUDIT INDEPENDANT a dps=100 ===
+=== INDEPENDENT AUDIT at dps=100 ===
   dps: 100
   frozen_sha256_match: True
   n_tiles_total: 98
@@ -27,7 +27,7 @@
   worst_Ga_inf: 2.277982936620297
   worst_tH_inf: 0.05516878145375071
 
-=== COMPARAISON ENTRE LES DEUX PRECISIONS ===
-Conclusions identiques aux deux precisions (inf Ghat_a>0, inf tHhat>0, 0 trou, 0 echec jonction, 0 echec tuile) : True
+=== COMPARISON BETWEEN THE TWO PRECISIONS ===
+Identical conclusions at both precisions (inf Ghat_a>0, inf tHhat>0, 0 gaps, 0 junction failures, 0 tile failures): True
 
-=== AUDIT INDEPENDANT REUSSI AUX DEUX PRECISIONS ===
+=== INDEPENDENT AUDIT SUCCEEDED AT BOTH PRECISIONS ===

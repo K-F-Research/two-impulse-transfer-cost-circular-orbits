@@ -14,6 +14,8 @@ determinant) throughout this segment.
   bound `P''<0` with branch inclusion, and the Taylor-Lagrange step
   concluding `H<0`.
 - `scripts/` — all scripts cited by the proof document:
+  - `build_F0_dummy.py` — builds `F0`, the input of `build_P.py`, and compares
+    it with the primitive cost function.
   - `build_P.py`, `build_P2.py` — construct `P := s^6*H` and verify
     `P(0,1/2)=0`.
   - `build_Ypp_Yppp_G.py` — derives `Y'(0)`, `Y''(0)`, `Y'''(0)` by
@@ -36,7 +38,7 @@ determinant) throughout this segment.
 `s := sqrt(p)` throughout this region's documents. The historical
 scripts use `w` for this same quantity (`w = s`), consistent with the
 project-wide convention `w := sqrt(p)` in `docs/mathematical_conventions.md`
-(shared with `inflection_uniqueness_R2`, `universal_convexity_z`,
+(shared with `theorem_4`, `universal_convexity_z`,
 `curvature_sign_change_general_R`). This is a **different** quantity
 from the `w := R^(-1/2)` used in `theorem_4/05_upper_bridge`'s
 certificate. See `lower_endpoint_sign_conclusion.md`, Section 1,
@@ -45,6 +47,7 @@ for the full disambiguation.
 ## How to reproduce
 
 ```
+python3 scripts/build_F0_dummy.py
 python3 scripts/build_P.py
 python3 scripts/build_P2.py
 python3 scripts/build_Ypp_Yppp_G.py
@@ -55,9 +58,11 @@ python3 scripts/certify_Ppp_v2.py
 python3 scripts/F0_full_pipeline.py
 ```
 
-`build_P.py` and `crosscheck_Ppp_methods.py` depend on pickled symbolic
-intermediates (`P_built.pkl`, `Q_second_partials.pkl`) produced by
-`build_P.py` and `build_Ppp_chainrule.py` respectively; run them first.
+The scripts exchange symbolic intermediates through `/tmp`, so run them in
+this order: `build_F0_dummy.py` writes `F0_dummy_cancelled.pkl` (and compares
+it with the primitive cost function), `build_P.py` turns it into
+`P_built.pkl`, and `build_Ppp_chainrule.py` writes `Q_second_partials.pkl`,
+read by `crosscheck_Ppp_methods.py` and `certify_Ppp_v2.py`.
 `verify_Pprime_symbolic.py` takes several minutes (symbolic
 differentiation without intermediate simplification). Dependencies:
 `sympy`, `mpmath`.

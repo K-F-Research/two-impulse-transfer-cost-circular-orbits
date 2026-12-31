@@ -3,7 +3,7 @@
   "theorem": "Theorem 4",
   "model": "R=2",
   "region_id": "02_lower_bridge",
-  "status": "closed_pending_independent_audit",
+  "status": "closed",
   "domain": {
     "parameter": "s",
     "definition": "s := sqrt(p)",
@@ -11,7 +11,7 @@
     "upper": "0.15",
     "lower_open": false,
     "upper_open": false,
-    "note": "s is local to this region's construction and is consistent with the project-wide convention w := sqrt(p) documented in docs/mathematical_conventions.md. It is NOT the w := R^(-1/2) used in theorem_4/05_upper_bridge's certificate; see proof/lower_bridge_proof.md, Section 1."
+    "note": "s is local to this region's construction and is consistent with the project-wide convention w := sqrt(p) documented in docs/mathematical_conventions.md. It is NOT the w := R^(-1/2) used in theorem_4/05_upper_bridge's certificate; see lower_bridge_proof.md, Section 1."
   },
   "definitions": {
     "branch_parameter": "x(s) = -1 + s^2 * Y(s)",
@@ -58,7 +58,7 @@
     },
     "junction_with_01_lower_endpoint": {
       "status": "verified",
-      "note": "01_lower_endpoint's domain is 0 < s <= 0.00015 (closed above); this region's domain is 0.00015 <= s <= 0.15 (closed below). The two regions share the single point s=0.00015 under an identical definition of P and H (same P_built.pkl); see proof/lower_bridge_proof.md, Section 6."
+      "note": "01_lower_endpoint's domain is 0 < s <= 0.00015 (closed above); this region's domain is 0.00015 <= s <= 0.15 (closed below). The two regions share the single point s=0.00015 under an identical definition of P and H (same P_built.pkl); see lower_bridge_proof.md, Section 6."
     }
   },
   "method": {
@@ -71,7 +71,7 @@
     "theorem_4/01_lower_endpoint (shares P_built.pkl and the junction point s=0.00015)"
   ],
   "artifacts": {
-    "proof": "proof/lower_bridge_proof.md",
+    "proof": "lower_bridge_proof.md",
     "scripts": [
       {
         "file": "scripts/full_mesh_bridge.py",
@@ -90,21 +90,21 @@
       }
     ],
     "archive": {
-      "file": "archive/lower_bridge_archive.json",
+      "file": "lower_bridge_archive.json",
       "sha256": "864cb7e6cb365d82b021dc17807e59c3b61e9d9011cd383a463fae0bdd547c64",
       "role": "complete per-tile and per-stitching certified bounds, consumed by both audit scripts"
     },
     "readme": {
       "file": "README.md",
-      "sha256": "705fa24ecf93c19ce3d38b807ced5b509b28e6cc97ff441d1ce99f0ac386954c"
+      "sha256": "9947ae7102ae3052618a9080792614da86d8140fd4504d6714355c51bab0ec6e"
     },
     "proof_document": {
-      "file": "proof/lower_bridge_proof.md",
-      "sha256": "e0424d931ccc1f4f346bdcf9f86845cb3956a8fb3f8c87ce5d5bef06f8c330d5"
+      "file": "lower_bridge_proof.md",
+      "sha256": "c10247388ef190ffb00b54004470a00b7e18a0167af6d056fd9809ed1aaf4270"
     }
   },
   "auditor": {
-    "status": "pending",
+    "status": "open_to_independent_review",
     "path": null
   },
   "provenance": {
@@ -113,8 +113,8 @@
       "sympy": "1.14.0",
       "mpmath": "1.3.0"
     },
-    "certificate_file": "02_lower_bridge/certificate/lower_bridge_certificate.json",
+    "certificate_file": "02_lower_bridge/lower_bridge_certificate.json",
     "certificate_sha256_note": "computed over this file with this field set to the empty string, then inserted below",
-    "certificate_sha256": "4ef1af27a4a25895b0ce9a89f196a896082bc2b74cff493cdde8d802f74a0f4c"
+    "certificate_sha256": "1769e0b6561f8b4fb1d5978e99063a1c71b8ceef0ee1308b76ac90c0b761f978"
   }
 }

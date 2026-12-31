@@ -187,12 +187,12 @@
   "provenance": {
     "generator": "hohmann_certificate_v3.py",
     "generator_sha256": "3802c9e8922f648f9a177412cb9c4cc15174408c9f70d0f20ad0290e01be2d6f",
-    "generator_sha256_note": "SHA-256 of the deposited English-language script. The originally-executed script (identical logic and numeric outputs, French print labels) hashed to a7363d96b87dd250c8e696c75db39e982205a62b2a7c21bf80f8036507885efc; the deposited script was re-run in this session and reproduces every reported bound exactly (S1, S2, t*Cpp, boundary signs, and the n_a=50/100/200 t*H subdivision search all identical).",
+    "generator_sha256_note": "SHA-256 of the deposited English-language script. The originally-executed script (identical logic and numeric outputs, French print labels) hashed to a7363d96b87dd250c8e696c75db39e982205a62b2a7c21bf80f8036507885efc; the deposited script was re-run for this deposit and reproduces every reported bound exactly (S1, S2, t*Cpp, boundary signs, and the n_a=50/100/200 t*H subdivision search all identical).",
     "certificate_file": "04_hohmann_endpoint/certificate/hohmann_endpoint_certificate.json",
     "certificate_sha256_note": "computed over this file with this field set to the empty string, then inserted below",
-    "certificate_sha256": "30b40bdc9ad6a61c2aa8823fbf38a82bf2eeb8e550a6dbe8f133ea4f0ce3224a",
+    "certificate_sha256": "792e689bd2daf7dc9d4c257104f4acba842d6c638520b8852c585e431a94007e",
     "auditor": {
-      "status": "pending",
+      "status": "open_to_independent_review",
       "path": null
     },
     "arithmetic": "validated interval arithmetic (mpmath mp.iv)",
@@ -210,9 +210,14 @@
   "artifacts": {
     "readme": {
       "file": "README.md",
-      "sha256": "1d21a499bf420cfa8f839b552d04e1e46e12e5f61f527bad8e5ef295f34799b9"
+      "sha256": "de97ed761cd321388e9aac741f259c828cad3ba5fd0256c00d8816b9dd16e464"
     },
     "supporting_scripts": [
+      {
+        "file": "hohmann_build_Rta.py",
+        "sha256": "07422effdbe08dfad437a057d63eb07739a861ca721c17e076c2026e63c1175b",
+        "role": "builds the symbolic expressions; checks their fingerprint and their values"
+      },
       {
         "file": "hohmann_w_bound_exact.py",
         "sha256": "58179903bb8d882845b5c0fdd261db99b42b95eea81ebb2489ca06f9f92c2338",

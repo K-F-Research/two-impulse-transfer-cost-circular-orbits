@@ -46,12 +46,12 @@ tCtthat = (reg(t*S1tt_h)/(2*u1) - t*S1t_h**2/(4*S1h*u1)
 
 tHhat_constructed = (1-t)*tCtthat*tCpphat + (1-2*t)*Cthat*tCpphat/2 - (1-t)*tCpthat**2
 
-# Direct H(pH+at,t), recomputed via une route TOTALEMENT independante :
-# on differencie S1t,S2t par rapport a (p,t) EN PREMIER, avec p libre
-# (exactement la discipline "derivees partielles avant substitution sur la
-# branche" -- substituer p=pH+a*t avant de differencier par rapport a p
-# donnerait trivialement 0, bug deja piege et corrige ici), PUIS seulement
-# on substitue p=pH+a*t dans les derivees deja calculees.
+# Direct H(pH+at,t), recomputed along a fully independent route: S1t,S2t
+# are differentiated with respect to (p,t) FIRST, with p free (the rule
+# "partial derivatives before substitution on the branch": substituting
+# p=pH+a*t before differentiating with respect to p would trivially give 0),
+# and ONLY THEN is p=pH+a*t substituted in the derivatives already
+# computed.
 Ct_direct_free = sp.diff(S1t, t)/(2*sp.sqrt(S1t)) + sp.diff(S2t, t)/(2*sp.sqrt(S2t))
 
 def Csecond_free(S1, S2, q, r):
@@ -65,8 +65,8 @@ Cpp_direct_free = Csecond_free(S1t, S2t, p, p)
 Ctt_direct_free = Csecond_free(S1t, S2t, t, t)
 Cpt_direct_free = Csecond_free(S1t, S2t, p, t)
 
-# Substitution p=pH+a*t APRES differentiation (seule la substitution est
-# faite ici, pas de nouvelle derivation).
+# Substitution p=pH+a*t AFTER differentiation (only the substitution is
+# done here, no new differentiation).
 Ct_direct_expr = Ct_direct_free.subs(p, p_of_t_a)
 Cpp_direct_expr = Cpp_direct_free.subs(p, p_of_t_a)
 Ctt_direct_expr = Ctt_direct_free.subs(p, p_of_t_a)
@@ -90,9 +90,9 @@ max_rel_err = mp.mpf(0)
 n_ok = 0
 n_tested = 0
 
-print("Controle numerique haute precision (dps=60) : tHhat_construit vs t*H direct")
-print("(route INDEPENDANTE : H direct differencie S1t,S2t substituees en p=pH+at,")
-print(" sans passer par S1h/S2h/tCpphat/tCpthat/tCtthat deja construits)\n")
+print("High-precision numerical check (dps=60): assembled tHhat vs direct t*H")
+print("(INDEPENDENT route: the direct H differentiates S1t,S2t substituted at p=pH+at,")
+print(" without using the assembled S1h/S2h/tCpphat/tCpthat/tCtthat)\n")
 
 attempts = 0
 while n_tested < n_points and attempts < 2000:
@@ -119,11 +119,11 @@ while n_tested < n_points and attempts < 2000:
         if rel_err < mp.mpf(10)**(-45):
             n_ok += 1
         else:
-            print(f"  ECART au point t={tv}, a={av}: lhs={lhs}, rhs={rhs}, rel_err={rel_err}")
+            print(f"  DIFFERENCE at point t={tv}, a={av}: lhs={lhs}, rhs={rhs}, rel_err={rel_err}")
     except (ValueError, ZeroDivisionError):
         continue
 
-print(f"\nPoints testes: {n_tested}  (tentatives: {attempts})")
-print(f"Points avec accord a 1e-45 relatif ou mieux: {n_ok}/{n_tested}")
-print(f"Pire ecart relatif observe: {max_rel_err}")
-print(f"\nRESULTAT: {'PASS (controle numerique, pas une preuve symbolique)' if n_ok == n_tested else 'ECHEC -- DIVERGENCE DETECTEE'}")
+print(f"\nPoints tested: {n_tested}  (attempts: {attempts})")
+print(f"Points agreeing to 1e-45 relative or better: {n_ok}/{n_tested}")
+print(f"Worst relative difference observed: {max_rel_err}")
+print(f"\nRESULT: {'PASS (numerical check, not a symbolic proof)' if n_ok == n_tested else 'FAIL -- DIFFERENCE DETECTED'}")

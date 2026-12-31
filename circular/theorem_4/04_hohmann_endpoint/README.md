@@ -16,6 +16,9 @@ quantity `t*H`.
   positivity, the sign of `t*H`, the standalone `C_pp` bound, the
   endpoint-limit consistency check, the junction with
   `05_upper_bridge`, and artifact hashes.
+- `hohmann_build_Rta.py` — builds the symbolic expressions read by the other
+  scripts of this region, of `05_upper_bridge` and of `06_global_audit`, and
+  checks their fingerprint against the archived one.
 - `hohmann_certificate_v3.py` — the certificate-generating script:
   builds the branch map, certifies existence/uniqueness of the
   stationary root, certifies `S1, S2 > 0`, and certifies `t*H > 0` by
@@ -62,6 +65,7 @@ linking them.
 ## How to reproduce
 
 ```
+python3 hohmann_build_Rta.py
 python3 hohmann_certificate_v3.py
 python3 hohmann_raccord_t1e4.py
 python3 hohmann_w_bound_exact.py
@@ -69,8 +73,11 @@ python3 hohmann_independent_audit.py
 python3 numeric_check_tHhat.py
 ```
 
-`hohmann_raccord_t1e4.py` and `hohmann_w_bound_exact.py` depend on the
-frozen symbolic expressions pickle produced by `hohmann_certificate_v3.py`;
-run it first. `hohmann_independent_audit.py` and `numeric_check_tHhat.py`
+`hohmann_certificate_v3.py`, `hohmann_raccord_t1e4.py` and
+`hohmann_w_bound_exact.py` read the symbolic expressions written by
+`hohmann_build_Rta.py`; run it first. That script checks that their SHA-256
+fingerprint is the one recorded in `05_upper_bridge/hohmann_full_mesh_archive.json`
+(sympy 1.14.0) and compares their values with the derivatives of the primitive
+cost function. `hohmann_independent_audit.py` and `numeric_check_tHhat.py`
 are self-contained and depend on no artifact produced by the other
 scripts in this directory. Dependencies: `sympy`, `mpmath`.

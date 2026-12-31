@@ -41,9 +41,13 @@ open interval `w in (0, w_H)`, `w_H = 2/sqrt(3)`.
 | Shared boundary | Regions | Certifying script | Result |
 |---|---|---|---|
 | `w = 0.00015` | `01_lower_endpoint` / `02_lower_bridge` | documented in `02_lower_bridge`'s certificate (`junction_with_01_lower_endpoint`) | the two domains meet at a single closed point under the same definition of `P` and `H` (shared `P_built.pkl`) |
-| `w = 0.15` | `02_lower_bridge` / `03_central_mesh` | documented in `03_central_mesh`'s certificate (`junction_with_02_lower_bridge`) | the two domains meet at a single shared point; `H<0` certified on each side by its own method up to and including that point |
-| `w = 1.144701` | `03_central_mesh` / `05_upper_bridge` | `hohmann_central_join.py` (certified in `05_upper_bridge`'s certificate, junction `J_UPPER_BRIDGE_CENTRAL_MESH`) | non-empty overlap of the `p`-boxes and `phi`-boxes from each side's last tile, strict sign of `C_pphi` on the overlap (uniqueness of `phi` at fixed `p`), existence certified on both sides for every `p` in the overlap: same physical `(p,phi)` point on both sides |
+| `w = 0.15` | `02_lower_bridge` / `03_central_mesh` | `junction_w015_R2.py` (in `03_central_mesh/`) | the two domains meet at a single shared point; `H<0` certified on each side up to and including that point. The archived box of the last bridge tile and a certified central tile enclose the same root of `C_p`, and `C_pphi > 0` on their hull makes it unique: same `(p,phi)` point on both sides |
+| `w = 1.144701` | `03_central_mesh` / `05_upper_bridge` | `hohmann_central_join.py` (certified in `05_upper_bridge`'s certificate, junction `J_UPPER_BRIDGE_CENTRAL_MESH`) | non-empty overlap of the `p`-boxes and `phi`-boxes from each side's last tile, strict sign of `C_pphi` on the overlap (uniqueness of `phi` at fixed `p`), existence certified on both sides for every `p` in the overlap: same physical `(p,phi)` point on both sides. `junction_wide_overlap_R2.py` further extends the central mesh to `w = 1.147101` (26 tiles), giving an overlap of more than 4.7 degrees in `phi` |
 | `t = 1e-4` | `05_upper_bridge` / `04_hohmann_endpoint` | `hohmann_raccord_t1e4.py` (certified in both regions' certificates, junction `J_HOHMANN_LOCAL_UPPER_BRIDGE` / `J_HOHMANN_UPPER_BRIDGE`) | exact rational equality of the shared boundary value, strict inclusion of the mesh's first-tile `a`-box inside the local certificate's `a`-box, identity of the frozen symbolic expressions on both sides (shared SHA-256), independent re-verification of existence and uniqueness on both sides |
+
+The article discusses the lower junction (`w = 0.00015`) and the upper
+junction (`w = 1.144701`) in Section 5.6.4, and names the other two in
+Section 5.6.5.
 
 Each junction above establishes a branch-identity obligation (the two
 constructions on either side certify the *same* physical stationary
@@ -75,15 +79,14 @@ audit any of the cited results; it is an assembly of claims already
 certified in each region's own certificate file, which remain the
 primary source. In particular:
 
-- No region's certificate has yet received the status `auditor.status:
-  "verified"` from a reviewer independent of the certificates'
-  authors; every certificate currently records `auditor.status:
-  "pending"`.
+- The certificates were produced by the authors. Every certificate records
+  `auditor.status: "open_to_independent_review"`: the scripts, archived data
+  and logs are provided so that readers can re-run and review them.
 - This document does not perform the sign-convention or coordinate-
   transformation checks described in `theorem_4/README.md`'s own
   outline of `06_global_audit`'s intended scope; it covers only the
   domain-coverage and junction-consistency assembly.
 
 The result `theorem_4` establishes should accordingly be read as
-certified by the computations cited above, pending independent review
-of those computations, not yet as independently audited.
+certified by the computations cited above. These computations can be
+re-run in full from the scripts and data of this repository.

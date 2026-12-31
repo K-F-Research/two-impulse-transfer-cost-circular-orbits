@@ -22,7 +22,7 @@ We use
 
     s = √p,   s_H = 2/√3,
 
-as the branch parameter in this proof. This notation is deliberately distinct from the parameter w = tan(φ/2) used elsewhere in the article.
+as the branch parameter in this proof. The article writes w = √p for the same quantity, and τ = sin²(φ/2) for the parameter called t in Sections 7 and 8 below.
 
 The objective is to prove that there is exactly one point s_c on the physical stationary branch at which H vanishes, with
 
@@ -143,7 +143,7 @@ On every tile, the computation verifies the relevant stationary-branch inclusion
 
 The junction at the lower endpoint is checked through the common auxiliary-variable enclosure and the endpoint signs of the regularized stationary equation.
 
-The junction with the central mesh is checked through overlapping enclosures and interval inclusion for the stationary branch.
+The junction with the central mesh, at s = 0.15, is checked by `03_central_mesh/junction_w015_R2.py`: the archived box of the last bridge tile and a central tile enclose the same root of C_p, and C_pφ > 0 on their hull makes this root unique.
 
 The pilot mesh, if retained, is a redundant check and is not part of the minimal global coverage argument.
 
@@ -259,20 +259,20 @@ It is parameterized using t, and its interval bounds are mapped back to the s = 
 
 The reported upper bridge contains 98 accepted tiles and establishes strict positivity of H throughout its domain.
 
-Two junctions are essential:
+Two junctions are essential for this region:
 
 1. the junction at t = 10⁻⁴ with the local Hohmann endpoint certificate;
 2. the junction with the central mesh.
 
 The first is checked by strict inclusion of the bridge auxiliary-variable enclosure in the local endpoint box, together with the relevant existence and uniqueness statements.
 
-The second is checked through overlapping enclosures in (p,φ) and a strict interval sign for C_pφ on the common overlap. This establishes the required identification of the stationary-branch solutions at the junction.
+The second is checked through overlapping enclosures in (p,φ) and a strict interval sign for C_pφ on the common overlap. This establishes the required identification of the stationary-branch solutions at the junction. In addition, `junction_wide_overlap_R2.py` extends the central mesh by 26 certified tiles up to s = 1.147101, which gives an overlap of more than 4.7° in φ (article, Section 5.6.4).
 
 The exact conversion of the lower s-bound of the upper bridge is also checked, including the strict inequality
 
     s_- < s_H.
 
-The principal scripts are `hohmann_full_mesh.py`, `hohmann_raccord_t1e4.py`, and `hohmann_central_join.py`.
+The principal scripts are `hohmann_full_mesh.py`, `hohmann_raccord_t1e4.py`, `hohmann_central_join.py`, and `junction_wide_overlap_R2.py`.
 
 ## 9. Global coverage
 
@@ -350,9 +350,7 @@ The global conclusion depends on the following checks:
 
 The scripts in `06_global_audit/` are intended to collect these checks into a single global verification. In particular, the global C_pp audit must: (1) read the certified bounds, not the floating-point center values; (2) verify the rescaling factors and their sign; (3) verify the exact domains covered; (4) verify that the seven regions jointly cover the full interval 0 < s < s_H; (5) reject the global certificate as soon as one region fails to supply an exploitable, strictly positive lower bound. This audit must work directly from the archived certificates and their recorded bounds, without re-executing the producing scripts and without relying on their printed conclusions.
 
-The archived certificates, their generating scripts, software versions, and SHA-256 checksums should be linked through `data/certificate_manifest.json`.
-
-For details on running the computations and verifying the archived results, see `REPRODUCIBILITY.md`.
+The commands and archived results of each region are described in the README of that region.
 
 ## 12. Scope of the certification
 

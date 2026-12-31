@@ -50,8 +50,9 @@ python3 scripts/pilot_mesh_audit_level2.py /tmp/full_mesh_archive.json
 ```
 
 `full_mesh_bridge.py` depends on the pickled symbolic form of `P`
-(`P_built.pkl`), produced by `01_lower_endpoint/scripts/build_P.py`;
-run that script first. `full_mesh_bridge.py` takes a few minutes
+(`P_built.pkl`), produced by `01_lower_endpoint/scripts/build_F0_dummy.py`
+followed by `01_lower_endpoint/scripts/build_P.py`; run these two scripts
+first. `full_mesh_bridge.py` takes a few minutes
 (interval certification of 464 tiles with automatic subdivision); the
 two audit scripts take well under a minute each. Dependencies: `sympy`,
 `mpmath`.

@@ -1,0 +1,9 @@
+[PASS] C_p has opposite signs at phi = root -/+ 1e-30  (phi = 3.002020083911404053613983 rad)
+[PASS] last tile of the lower bridge ends at w = 0.15
+[PASS] the root lies in the archived bridge box  (Y = 0.432197746017514 in [0.43186632, 0.43326828])
+[PASS] central tile [0.15, 0.1501]: interval Newton maps the bracket into its interior  (phi in [3.00193030426, 3.00202283785])
+[PASS] the same root lies in the central tile
+[PASS] C_pphi > 0 on the hull at p0: the root is unique there  (lower bound 368.17605)
+[PASS] H < 0 at the junction point  (H = -578.770388498)
+
+ALL CHECKS PASSED: the two regions describe the same branch at w = 0.15.

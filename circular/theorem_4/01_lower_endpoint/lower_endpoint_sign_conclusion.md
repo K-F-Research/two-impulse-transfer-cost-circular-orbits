@@ -31,7 +31,7 @@ H(p,x) = ((1-x^2)*C_xx - x*C_x)*C_pp - (1-x^2)*C_px^2.
 `w` for this same quantity: `w = s = sqrt(p)`. This `w` is local to the
 lower-endpoint construction and is consistent with the project-wide
 convention `w := sqrt(p)` already documented in
-`docs/mathematical_conventions.md` (shared with `inflection_uniqueness_R2`,
+`docs/mathematical_conventions.md` (shared with `theorem_4`,
 `universal_convexity_z`, `curvature_sign_change_general_R`). It is a
 **different** quantity from the parameter `w` used in
 `theorem_4/05_upper_bridge`'s certificate, where `w := R^(-1/2)`. This
@@ -141,24 +141,24 @@ H < 0 on the physical stationary branch, for 0 < s <= 0.00015.
 
 ## 5. Supporting artifacts
 
-- `../scripts/build_P.py`, `../scripts/build_P2.py` — construct `P`
+- `scripts/build_P.py`, `scripts/build_P2.py` — construct `P`
   (`F0 := s^4*H` after substitution `p=s^2, x=-1+s^2*Y`, then
   `P := s^2*F0` in cancelled form, giving `P = s^6*H`) and evaluate `P`
   exactly at the endpoint `(s,Y)=(0,1/2)`: `P(0) = 0`.
-- `../scripts/verify_Pprime_symbolic.py` — direct symbolic verification
+- `scripts/verify_Pprime_symbolic.py` — direct symbolic verification
   of `P'(0) = 0` along the branch, by substituting `u1=sqrt(S1(s,Y))`,
   `u2=sqrt(S2(s,Y))` before differentiating (method A).
-- `../scripts/build_Ppp_chainrule.py` — independent computation of the
+- `scripts/build_Ppp_chainrule.py` — independent computation of the
   same second derivative via formal differentiation of `P` in its four
   arguments `(s,Y,u1,u2)` followed by the chain rule (method B).
-- `../scripts/crosscheck_Ppp_methods.py` — confronts methods A and B
+- `scripts/crosscheck_Ppp_methods.py` — confronts methods A and B
   term by term at `(s,Y,u1,u2) = (0, 1/2, sqrt(2), 1/sqrt(2))`: all four
   second partials agree exactly, and the recomposed `P''(0)/2` from
   method B matches `-(9+4*sqrt(2))/32` exactly.
-- `../scripts/certify_Ppp_v2.py` — interval certification of the strict
+- `scripts/certify_Ppp_v2.py` — interval certification of the strict
   second-derivative bound and of stationary-branch inclusion in the
   rectangle of Section 3.
-- `../scripts/F0_full_pipeline.py` — builds `H(p,x)` from the original
+- `scripts/F0_full_pipeline.py` — builds `H(p,x)` from the original
   two-impulse cost formulas and `F0 := s^4*H`; its own numeric evaluation
   of `F0` along the true branch `Y(s)` (not at a fixed `Y`) converges to
   `-(9+4*sqrt(2))/32` as `s -> 0`, consistent with, and independent

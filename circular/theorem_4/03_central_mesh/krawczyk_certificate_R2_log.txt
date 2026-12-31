@@ -1,0 +1,26 @@
+p_c   = 0.094237220103858414763897377434685033016893
+w_c   = 0.30698081390187630871659151741581378
+x_c   = -0.9630265737557095077085009
+phi_c = 164.37105165374722182701616592152874934351 deg
+
+(A) coordinates (p, cos phi), half-width 1e-8
+  radius of K(box), coordinate 1: 1.3237e-9
+  radius of K(box), coordinate 2: 4.8459e-10
+  K(box) strictly inside box, coordinate 1      PASS
+  K(box) strictly inside box, coordinate 2      PASS
+  preconditioner non-singular                   PASS
+  S1 > 0 on the box                             PASS
+  S2 > 0 on the box                             PASS
+  C_pp > 0 on the box                           PASS
+
+(B) coordinates (p, phi), half-width 1e-9
+  radius of K(box), coordinate 1: 2.3459e-12
+  radius of K(box), coordinate 2: 3.1869e-12
+  K(box) strictly inside box, coordinate 1      PASS
+  K(box) strictly inside box, coordinate 2      PASS
+  preconditioner non-singular                   PASS
+  S1 > 0 on the box                             PASS
+  S2 > 0 on the box                             PASS
+  C_pp > 0 on the box                           PASS
+
+ALL CHECKS PASSED

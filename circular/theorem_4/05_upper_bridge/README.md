@@ -31,6 +31,11 @@ neighboring regions.
   in `hohmann_central_join_log_en.txt`.
 - `hohmann_central_join_log_en.txt` — the complete execution trace of
   the junction check above.
+- `junction_wide_overlap_R2.py`, `junction_wide_overlap_R2_log.txt` — the
+  upper junction as presented in the article (Section 5.6.4, Appendix B):
+  extends the central mesh by 26 certified tiles, from `w = 1.144501` to
+  `w = 1.147101`, so that the two regions overlap by `5.5e-3` in `p` and by
+  more than 4.7 degrees in `phi`.
 
 The junction with `04_hohmann_endpoint` at `t = t_archive` is certified by
 `hohmann_raccord_t1e4.py`, filed in `04_hohmann_endpoint/` since it also
@@ -47,12 +52,17 @@ linking `t` to `(p, phi)`.
 ## How to reproduce
 
 ```
+python3 ../04_hohmann_endpoint/hohmann_build_Rta.py
 python3 hohmann_full_mesh.py
 python3 hohmann_central_join.py
+python3 junction_wide_overlap_R2.py
 ```
 
-`hohmann_full_mesh.py` takes several minutes (interval certification of
-98 tiles). `hohmann_central_join.py` depends on the archived mesh produced
+The first script writes the symbolic expressions read by the next two.
+`hohmann_full_mesh.py` takes from a few seconds to a few minutes. Run again
+from a clean start on 2026-12-30, it gave the same 98 tiles and 97 junctions as
+the deposited archive, digit for digit. If it has not been run, the other
+scripts read the deposited archive. `hohmann_central_join.py` depends on the archived mesh produced
 by `hohmann_full_mesh.py` and on `03_central_mesh`'s own certified
 boundary tile; run `hohmann_full_mesh.py` and
 `03_central_mesh/mesh_certificate_R2.py` first. Dependencies: `sympy`,
