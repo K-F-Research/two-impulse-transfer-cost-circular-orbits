@@ -39,10 +39,10 @@ module -- as a reusable component, separate from `2i-OTCA-C-v1.0-demo/`
 - `visualize_transfer.py` -- a usage example producing
   `transfer_visualization.png`.
 - `docs_atbd/` -- the Algorithm Theoretical Basis Document (ATBD) for the
-  surrogate module (`ATBD_2i-OTCA-C_surrogate_v1.0.docx`), companion ATBDs
+  surrogate module (`ATBD_2i-OTCA-C_surrogate_v2.0.pdf`), companion ATBDs
   for the `budget_inversion.py` and `curvature_regime.py` modules
-  (`ATBD_2i-OTCA-C_budget_inversion_v1.0.docx`,
-  `ATBD_2i-OTCA-C_curvature_regime_v1.0.docx`), the full-suite
+  (`ATBD_2i-OTCA-C_budget_inversion_v2.0.pdf`,
+  `ATBD_2i-OTCA-C_curvature_regime_v2.0.pdf`), the full-suite
   verification summary, and the module/theorem correspondence table.
 - `pyproject.toml` -- packaging metadata for the `otca_c` library.
 
@@ -54,15 +54,18 @@ module -- as a reusable component, separate from `2i-OTCA-C-v1.0-demo/`
   accompanying proofs (two-impulse, coplanar, circular orbits).
 - Evaluation of the cost function for any supported input parameters.
 - Selection of the provably unique, provably global minimum-cost transfer
-  for a chosen transfer angle (the existence/uniqueness result, Theorem 1,
-  Theorem 2 -- see `circular/` at the repository root).
+  for a chosen transfer angle (Theorem 3.24 of the article for the uniqueness of the
+  minimizer -- see `circular/existence_uniqueness_minimizer/`).
 - Three independent validation layers on every solved transfer: a geometry
   check, a Lambert cross-check, and RK4 numerical propagation.
 - A fast closed-form surrogate for transfers within 30 degrees of the
   Hohmann angle, with an explicit flag whenever a query falls outside that
   measured domain (`surrogate.py`).
 - Inversion of a delta-v budget into the largest affordable angular
-  deviation from Hohmann (`budget_inversion.py`), for every supported R.
+  deviation from Hohmann (`budget_inversion.py`), for every supported R and
+  for budgets below the finite limit of the cost as the transfer angle tends
+  to 0. A budget at or above that limit affords every angle and is reported
+  as a `DomainError`.
 - Classification of a R=2 transfer's position relative to Theorem 4's
   certified curvature sign-change point (`curvature_regime.py`), R=2 only.
 

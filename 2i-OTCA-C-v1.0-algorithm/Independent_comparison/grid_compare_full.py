@@ -2,9 +2,9 @@
 2i-OTCA-C v1.0 -- Independent numerical cross-check (Lambert p-iteration method)
 Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 Licensed under the Research, Education and Non-Commercial Use License (NCSL-1.0).
-See the project LICENSE file / ATBD Annex A for the full license text.
+See the project LICENSE file / Annex D of the surrogate ATBD for the full license text.
 
-Run B (230 cases, aligned with ATBD Annex B.3): compares the independent
+Run B (230 cases, aligned with ATBD Annex C): compares the independent
 p-iteration method against otca_c.api.compute_transfer on a 23 x 10 grid of
 radius ratios R and angular deviations from Hohmann. See grid_compare.py
 for the smaller, 36-case Run A.

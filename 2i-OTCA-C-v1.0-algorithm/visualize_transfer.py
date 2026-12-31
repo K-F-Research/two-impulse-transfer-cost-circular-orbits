@@ -6,7 +6,8 @@ Licensed under the Research, Education and Non-Commercial Use License
 
 Example: visualize a two-impulse circular-to-circular transfer solved by
 otca_c, and the cost-vs-angle curve this repository's Theorem 1 proves is
-strictly monotonic on either side of the Hohmann angle.
+strictly monotonic below the Hohmann angle (the part above 180 deg is the
+algebraic mirror image, not a set of admissible transfers).
 
 Run with: python3 visualize_transfer.py
 Requires: matplotlib (in addition to otca_c's own numpy/scipy/sympy).

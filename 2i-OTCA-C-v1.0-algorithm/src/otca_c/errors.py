@@ -5,9 +5,8 @@ Licensed under the Research, Education and Non-Commercial Use License
 (NCSL-1.0). See LICENSE-CODE.md at the repository root for the full terms.
 
 Theorems relied upon: none (defines exception types only; see the
-module that raises a given exception for the specific result -- a
-numbered theorem of the manuscript, or a supplementary repository
-result -- whose domain is being enforced).
+module that raises a given exception for the specific theorem
+of the manuscript whose domain is being enforced).
 
 Exception types for 2i-OTCA-C. Kept in their own module so that callers can
 catch them specifically without importing the rest of the package.
@@ -30,9 +29,8 @@ class ConvergenceError(RuntimeError):
     """Raised when the numerical root-finder fails to locate the minimizing
     semi-latus rectum `p*` within the safety-checked bracket, despite the
     input falling inside the proven domain of existence and uniqueness
-    (the repository's supplementary existence/uniqueness result -- see
-    `circular/existence_uniqueness_minimizer/` and `STATUS.md`; not a numbered
-    lemma of the manuscript). This should not occur for well-posed inputs; if it does, it
+    (Theorem 3.24 of the manuscript; see
+    `circular/existence_uniqueness_minimizer/`). This should not occur for well-posed inputs; if it does, it
     indicates a numerical edge case (e.g. extreme radius ratio) worth
     reporting rather than a silent wrong answer.
     """

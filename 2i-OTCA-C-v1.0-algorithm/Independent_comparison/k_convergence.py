@@ -2,7 +2,7 @@
 2i-OTCA-C v1.0 -- Independent numerical cross-check (Lambert p-iteration method)
 Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 Licensed under the Research, Education and Non-Commercial Use License (NCSL-1.0).
-See the project LICENSE file / ATBD Annex A for the full license text.
+See the project LICENSE file / Annex D of the surrogate ATBD for the full license text.
 
 Independent numerical verification of the curvature coefficient K(r1,r2) of
 Theorem 2, by finite differences of the EXACT solver's own cost function

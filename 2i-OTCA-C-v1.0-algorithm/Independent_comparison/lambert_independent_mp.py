@@ -2,7 +2,7 @@
 2i-OTCA-C v1.0 -- Independent numerical cross-check (Lambert p-iteration method)
 Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 Licensed under the Research, Education and Non-Commercial Use License (NCSL-1.0).
-See the project LICENSE file / ATBD Annex A for the full license text.
+See the project LICENSE file / Annex D of the surrogate ATBD for the full license text.
 
 Independent cross-check of the exact two-impulse transfer cost between two
 circular coplanar orbits, via the classical p-iteration / semi-latus-rectum
@@ -16,7 +16,7 @@ semimajor axis a, which avoids their alpha/beta branch-sign ambiguity.
 Independence note: this script is written from scratch from the published
 equations; it does not import or call otca_c.core, and uses a different
 free parameter (p) and a different root-finding/optimization method
-(golden-section on an analytically bracketed admissible interval) than
+(golden-section on a numerically bracketed elliptic interval) than
 whatever otca_c.core implements internally.
 
 Derivation (short-path / single-revolution branch, theta in (0, 180) deg,
@@ -24,10 +24,13 @@ theta measured as the geometric transfer angle swept from r1 to r2):
   e*cos(f1) = p/r1 - 1
   e*sin(f1) = [(p/r1 - 1)*cos(theta) - (p/r2 - 1)] / sin(theta)
   e = hypot(e*cos f1, e*sin f1)
-  Only p for which e < 1 correspond to a bound ellipse through both points
-  on this branch; this admissible interval (p_lo, p_hi) is bracketed
-  numerically (e(p)=1 has exactly two positive roots on the short-path
-  branch) before minimizing the cost within it.
+  The values of p for which e < 1 form the elliptic interval (p_lo, p_hi). It
+  is bracketed numerically (e(p)=1 has exactly two positive roots on the
+  short-path branch) before minimizing the cost within it.
+  This is not the interval of physically admissible arcs, which is defined by
+  nonnegative radial velocities at both ends (article, Lemma 2.1) and is
+  returned by `physical_interval`. An ellipse can be inadmissible, and an
+  admissible arc can be hyperbolic. `global_min_check.py` scans both.
   h = sqrt(mu*p); v_r,i = (mu/h)*e*sin(f_i); v_t,i = h/r_i
   dV_i = sqrt(v_i^2 + vc_i^2 - 2*v_i*vc_i*cos(gamma_i)), gamma_i = atan2(v_r,i, v_t,i)
   dV = dV_1 + dV_2, minimized over p in (p_lo, p_hi).
@@ -37,7 +40,7 @@ subtraction that cancels catastrophically in float64 as theta -> 180 deg
 (pure Hohmann limit); the quantity itself stays finite and well-defined,
 only naive double-precision evaluation loses accuracy there. This mirrors
 the mpmath precision-guard already used elsewhere in this project
-(ATBD Annex B.2).
+(surrogate ATBD, Annex A.2).
 """
 import mpmath as mp
 mp.mp.dps = 50
@@ -53,9 +56,7 @@ def transfer_cost_mp(p, r1, r2, theta, mu):
     ct, st = mp.cos(theta), mp.sin(theta)
     ecf1 = p / r1 - 1
     esf1 = ((p / r1 - 1) * ct - (p / r2 - 1)) / st
-    e = mp.sqrt(ecf1**2 + esf1**2)
-    if e >= 1:
-        return mp.nan
+    e = mp.sqrt(ecf1**2 + esf1**2)   # any conic: the formulas hold for e >= 1
     f1 = mp.atan2(esf1, ecf1)
     f2 = f1 + theta
     h = mp.sqrt(mu * p)
@@ -76,7 +77,19 @@ def transfer_cost_mp(p, r1, r2, theta, mu):
     return dv1 + dv2
 
 
-def _bracket_admissible_interval(r1, r2, ct, st, s):
+def physical_interval(r1, r2, theta):
+    """Interval of physically admissible arcs (article, Lemma 2.1), r1 < r2.
+
+    Both radial velocities are nonnegative exactly for p2* <= p <= p1*, or
+    for every p >= p2* (upper end returned as +inf) when 1 + R*cos(phi) <= 0.
+    """
+    R, c = r2 / r1, -mp.cos(theta)
+    p2 = r1 * R * (1 + c) / (R + c)
+    p1 = r1 * R * (1 + c) / (1 + R * c) if 1 + R * c > 0 else mp.inf
+    return p2, p1
+
+
+def _bracket_elliptic_interval(r1, r2, ct, st, s):
     """Find (p_lo, p_hi) with e(p)=1 by scanning then bisecting, robust for
     any r1, r2, theta on the short-path branch -- no case-specific tuning."""
     n_scan = 3000
@@ -89,7 +102,7 @@ def _bracket_admissible_interval(r1, r2, ct, st, s):
                                 (ps[i], ps[i + 1]), solver='bisect')
             roots.append(root)
     if len(roots) < 2:
-        raise RuntimeError(f"Could not bracket admissible p-interval "
+        raise RuntimeError(f"Could not bracket elliptic p-interval "
                             f"(found {len(roots)} root(s) of e(p)=1)")
     roots.sort()
     return roots[0], roots[-1]
@@ -119,7 +132,7 @@ def min_cost_transfer_mp(r1, r2, theta_deg, mu):
     ct, st = mp.cos(theta), mp.sin(theta)
     d = mp.sqrt(r1m**2 + r2m**2 - 2 * r1m * r2m * ct)
     s = (r1m + r2m + d) / 2
-    p_lo, p_hi = _bracket_admissible_interval(r1m, r2m, ct, st, s)
+    p_lo, p_hi = _bracket_elliptic_interval(r1m, r2m, ct, st, s)
     eps = (p_hi - p_lo) * mp.mpf('1e-9')
     f = lambda p: transfer_cost_mp(p, r1m, r2m, theta, mum)
     p_opt, dv_opt = _golden_section_min(f, p_lo + eps, p_hi - eps, (p_hi - p_lo) * mp.mpf('1e-30'))

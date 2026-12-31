@@ -4,9 +4,8 @@ Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 Licensed under the Research, Education and Non-Commercial Use License
 (NCSL-1.0). See LICENSE-CODE.md at the repository root for the full terms.
 
-Theorems relied upon: the repository's supplementary existence/
-uniqueness result (via `core.py`, not a numbered lemma of the
-manuscript -- see `STATUS.md`) and Theorem 2 (via `hohmann.py`'s exact
+Theorems relied upon: Theorem 3.24 of the manuscript (uniqueness of the
+minimizer, via `core.py`) and Theorem 2 (via `hohmann.py`'s exact
 phi=0 closed form). Theorem 1 (global monotonicity in phi) is not
 needed for the correctness of a single solve; see this module's own
 `compute_transfer` docstring for exactly what domain claim rests on
@@ -225,9 +224,11 @@ def compute_transfer(
         `docs/mathematical_conventions.md` at the repository root. Per the
         model's own symmetry (the cost depends only on |phi|, since the
         underlying formulas are even in phi), `delta_theta` and `360 -
-        delta_theta` give the identical cost -- the "short way" and "long
-        way" transfer at the same angular distance from the Hohmann
-        configuration cost the same in this idealized two-body model.
+        delta_theta` give the identical value. This is a symmetry of the
+        algebraic cost only: for delta_theta > 180 deg the arc crosses a
+        terminal orbit before arrival and is not an admissible direct
+        transfer (Lemma 2.1 of the manuscript). Results above 180 deg are
+        evaluations of the formula, not transfers covered by the theorems.
     mu_km3_s2 : gravitational parameter of the central body, km^3/s^2.
         Defaults to Earth (`otca_c.units.Bodies.EARTH`); pass another value
         from `Bodies`, or your own, for a different central body.

@@ -21,11 +21,21 @@ delta-v budget, what is the LARGEST angular deviation from Hohmann
 WHY THIS IS SAFE: THEOREM 1 (EXISTENCE AND UNIQUENESS OF THE INVERSE)
 -----------------------------------------------------------------------
 Theorem 1 proves V_R(phi) is strictly increasing on the open interval
-phi in (0, pi), from V_R(0) (the Hohmann minimum) up to +infinity as
-phi -> pi. So for any budget strictly greater than the Hohmann cost,
-there is exactly one phi_max in (0, pi) with V_R(phi_max) = budget, and
-inverting V_R is a well-posed, safe root-find -- never a search for a
-root that might not exist or might not be unique.
+phi in (0, pi), from V_R(0) (the Hohmann minimum). As phi -> pi the cost
+tends to a FINITE limit, V_R(pi-) = sqrt(3 - 2/R) + 1/sqrt(R) in
+normalized units (Section 5.8 of the manuscript, proof of Proposition
+5.11). So for any budget strictly between the Hohmann cost and that limit,
+there is exactly one phi_max in (0, pi) with V_R(phi_max) = budget.
+
+BUDGETS AT OR ABOVE THAT LIMIT: every angle in (0, pi) is then affordable
+and V_R(phi) = budget has no solution, so there is no largest deviation to
+return. This is detected from the closed form of the limit
+(`cost_limit_at_pi`) and reported as a DomainError. Just below the limit the
+solution is very close to pi, where the formulas of `core.py` lose accuracy
+by cancellation. When it lies within 1e-2 rad of pi, the equation is solved
+by Brent's method in the remaining angle pi - phi, with the cost evaluated in
+the variables (u, chi) of the proof of Proposition 5.11 (`_solve_near_pi`),
+in which nothing cancels.
 
 Two degenerate cases are handled directly, without any root-finding:
 budget < Hohmann cost is infeasible (DomainError: Theorem 1 makes
@@ -78,6 +88,8 @@ a correctly posed problem and would indicate an implementation defect).
 import math
 from dataclasses import dataclass
 
+from scipy.optimize import brentq
+
 from . import core, hohmann
 from .errors import ConvergenceError, DomainError
 from .units import EARTH_MU_KM3_S2, circular_speed_km_s
@@ -104,11 +116,67 @@ class BudgetInversionResult:
 
     # Reference and diagnostics.
     hohmann_delta_v_total_km_s: float
-    method: str  # "exact_hohmann_boundary" or "safeguarded_newton_in_z"
+    method: str  # "exact_hohmann_boundary", "safeguarded_newton_in_z" or "brent_near_pi"
     iterations: int
     newton_steps_accepted: int
     bisection_steps_taken: int
     residual_km_s: float  # V_R(phi_max) - budget, should be ~0
+
+
+#: Solutions with pi - phi below this value are computed by `_solve_near_pi`.
+_NEAR_PI_GAP_RAD = 1e-2
+
+#: A budget is treated as having reached the limit V_R(pi-) when it is within
+#: this relative distance of it (double precision cannot separate them).
+_LIMIT_RTOL = 1e-12
+
+
+def cost_limit_at_pi(R: float) -> float:
+    """V_R(pi-) = sqrt(3 - 2/R) + 1/sqrt(R): the finite limit of the optimal
+    cost as phi -> pi, in normalized units (proof of Proposition 5.11). By
+    Theorem 1 it is the supremum of V_R on (0, pi), and it is not attained."""
+    return math.sqrt(3.0 - 2.0 / R) + 1.0 / math.sqrt(R)
+
+
+def _solve_near_pi(gap_rad: float, R: float) -> "tuple[float, float]":
+    """(V_R(phi), p*) at phi = pi - gap_rad, without cancellation.
+
+    With kappa = R**-0.5, a = 1 - kappa^2, b = 1 + kappa^2,
+    chi = cot(phi/2) and u = chi/sqrt(p) (Sections 3.13 and 5.8),
+        S1 = (B + A)^2 + (w - 1)^2,  S2 = (B - A)^2 + kappa^2 (kappa w - 1)^2,
+        w = chi/u,  A = u (1 - b w^2/2),  B = a/(2u).
+    The minimizer is the unique zero of the derivative in u (Theorem 3.24);
+    it tends to u0 = sqrt(a/2) as phi -> pi."""
+    kappa = 1.0 / math.sqrt(R)
+    a, b = (R - 1.0) / R, (R + 1.0) / R
+    chi = math.tan(0.5 * gap_rad)
+
+    def parts(u):
+        w = chi / u
+        A, B = u - 0.5 * b * chi * w, 0.5 * a / u
+        dA, dB, dw = 1.0 + 0.5 * b * w * w, -B / u, -w / u
+        r1, r2 = w - 1.0, kappa * (kappa * w - 1.0)
+        root1, root2 = math.hypot(B + A, r1), math.hypot(B - A, r2)
+        slope = ((B + A) * (dB + dA) + r1 * dw) / root1
+        slope += ((B - A) * (dB - dA) + r2 * kappa * kappa * dw) / root2
+        return root1 + root2, slope
+
+    u0 = math.sqrt(0.5 * a)
+    lo, hi = 0.5 * u0, 2.0 * u0
+    for _ in range(200):
+        if parts(lo)[1] < 0.0:
+            break
+        lo *= 0.5
+    for _ in range(200):
+        if parts(hi)[1] > 0.0:
+            break
+        hi *= 2.0
+    if not (parts(lo)[1] < 0.0 < parts(hi)[1]):
+        raise ConvergenceError(
+            f"could not bracket the minimizer near phi=pi for pi-phi={gap_rad!r}, R={R!r}"
+        )
+    u = brentq(lambda v: parts(v)[1], lo, hi, xtol=1e-15, rtol=1e-14)
+    return parts(u)[0], (chi / u) ** 2
 
 
 def _dV_dz(phi: float, R: float, p_star: float) -> float:
@@ -244,9 +312,11 @@ def invert_phi_for_budget(
     Raises
     ------
     DomainError
-        If the radii are invalid, or the budget is strictly below the
+        If the radii are invalid; if the budget is strictly below the
         Hohmann cost (infeasible: Theorem 1 makes Hohmann the global
-        minimum of the cost over the whole domain).
+        minimum of the cost over the whole domain); or if the budget
+        reaches the finite limit of the cost as phi -> pi (every angle is
+        then affordable, so no largest deviation exists).
     ConvergenceError
         If the safeguarded Newton/bisection solve unexpectedly fails to
         converge despite the input being inside the domain Theorem 1
@@ -290,28 +360,39 @@ def invert_phi_for_budget(
 
     budget_norm = delta_v_budget_km_s / vc1
 
-    # Bracket phi away from both domain boundaries: phi_lo close to 0 (but
-    # not equal to it -- the Hohmann boundary is already handled above),
-    # phi_hi expanded toward pi (geometrically, mirroring core.py's own
-    # bracket-expansion pattern for find_p_star) until V_R(phi_hi) exceeds
-    # the budget; Theorem 1 guarantees this expansion terminates.
+    limit_norm = cost_limit_at_pi(R)
+    if budget_norm >= limit_norm * (1.0 - _LIMIT_RTOL):
+        raise DomainError(
+            f"delta_v_budget_km_s={delta_v_budget_km_s!r} reaches the limit "
+            f"of the optimal cost as phi -> pi ({limit_norm * vc1!r} km/s) for "
+            f"R={R!r}: every transfer angle 0 < delta_theta < 180 deg is "
+            "affordable, so there is no largest angular deviation to return."
+        )
+
+    if _solve_near_pi(_NEAR_PI_GAP_RAD, R)[0] <= budget_norm:
+        # The solution is within 1e-2 rad of pi: solve for the angle left.
+        gap, info = brentq(
+            lambda d: _solve_near_pi(d, R)[0] - budget_norm,
+            1e-14, _NEAR_PI_GAP_RAD, xtol=1e-18, rtol=1e-14, full_output=True,
+        )
+        V_root, p_star = _solve_near_pi(gap, R)
+        return BudgetInversionResult(
+            r1_km=r1_km, r2_km=r2_km, mu_km3_s2=mu_km3_s2,
+            delta_v_budget_km_s=delta_v_budget_km_s, R=R,
+            phi_max_rad=math.pi - gap,
+            delta_theta_min_deg=math.degrees(gap),
+            p_star_km=p_star * r1_km,
+            hohmann_delta_v_total_km_s=hohmann_total_km_s,
+            method="brent_near_pi",
+            iterations=info.iterations,
+            newton_steps_accepted=0, bisection_steps_taken=0,
+            residual_km_s=(V_root - budget_norm) * vc1,
+        )
+
+    # Bracket: phi_lo close to 0 (but not equal to it -- the Hohmann boundary
+    # is already handled above); at phi_hi the cost exceeds the budget.
     phi_lo = 1e-6
-    phi_hi = math.pi - 1e-6
-    max_expansions = 300
-    expansions = 0
-    while True:
-        p_hi = core.find_p_star(phi_hi, R)
-        if core.cost(p_hi, phi_hi, R) > budget_norm:
-            break
-        expansions += 1
-        if expansions >= max_expansions or (math.pi - phi_hi) < 1e-15:
-            raise ConvergenceError(
-                f"could not bracket phi_max for R={R!r}, "
-                f"budget_km_s={delta_v_budget_km_s!r} after {expansions} "
-                "expansions toward phi=pi; this input may be on or past a "
-                "genuine domain boundary."
-            )
-        phi_hi = math.pi - (math.pi - phi_hi) / 2.0
+    phi_hi = math.pi - 0.5 * _NEAR_PI_GAP_RAD
 
     phi_root, p_star, iterations, newton_accepted, bisections = _invert_phi_newton(
         R, budget_norm, phi_lo, phi_hi

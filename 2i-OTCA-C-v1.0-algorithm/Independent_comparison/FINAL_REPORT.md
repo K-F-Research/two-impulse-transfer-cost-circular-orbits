@@ -8,7 +8,7 @@ See LICENSE-CODE.md at the repository root for the full terms.
 
 - **Run A ("36 cases")**: R in {1.2, 1.5, 2.0, 3.0, 5.0, 10.0} x deviation in {5,10,15,20,25,30} deg.
   Files: `grid_compare.py` / `grid_compare_results.json`. Max relative difference = 5.812e-14.
-- **Run B ("230 cases", aligned with ATBD Annex B.3)**: R in {1.02,1.05,1.1,1.15,1.2,1.3,1.4,1.5,1.6,1.75,1.9,2.0,2.25,2.5,2.75,3.0,3.5,4.0,4.5,5.0,7.0,10.0,20.0} x deviation in {1,2,3,5,7,10,15,20,25,30} deg.
+- **Run B ("230 cases", aligned with ATBD Annex C)**: R in {1.02,1.05,1.1,1.15,1.2,1.3,1.4,1.5,1.6,1.75,1.9,2.0,2.25,2.5,2.75,3.0,3.5,4.0,4.5,5.0,7.0,10.0,20.0} x deviation in {1,2,3,5,7,10,15,20,25,30} deg.
   Files: `grid_compare_full.py` / `grid_compare_full_results.json`. Max relative difference = 5.747e-12, at case R=1.02, dev=3 deg.
 
 The previously reported worst case (R=1.02) belongs exclusively to Run B, not Run A. Run A does not contain any R below 1.2.
@@ -23,14 +23,28 @@ Confirms there is no algebraic transcription error in the scalar formula used.
 
 ### B. Global-minimum verification
 Script: `global_min_check.py`. Dense scan (4000, then 40000 points near the limiting case)
-of the full admissible interval for 5 representative cases, including a near-degenerate
+of the elliptic interval (e < 1) for 5 representative cases, including a near-degenerate
 case (R=1.02) and a large-radius-ratio case (R=20).
 Result: a single local minimum in every case (unimodal function on the short-path branch),
-no minimum near the admissible-interval boundaries. The R=1.02 case initially showed a
+no minimum near the boundaries e = 1. The R=1.02 case initially showed a
 1.27e-3 gap between the golden-section minimum and the 4000-point scan minimum; refining
 the scan to 40000 points reduced this gap to 1.2e-5, confirming it was a discrete-scan
 resolution limitation in an ill-conditioned region, not a second minimum nor a defect of
 the golden-section search.
+
+**Elliptic interval and physically admissible interval.** The interval above is a
+computational bracket. It is not the set of physically admissible arcs, which the article
+defines by nonnegative radial velocities at both ends (Section 2.7, Lemma 2.1), whatever
+the type of conic. For R=2 and theta=90 deg, p=1/2 gives an ellipse that is not admissible.
+For R=20 and phi=30 deg, admissible arcs near the upper end are hyperbolic (e up to 1.037).
+Earlier versions of this report and of Section 10.5 of the Surrogate ATBD called the
+elliptic interval "admissible"; this wording is corrected.
+
+The scan has therefore been repeated on the physically admissible interval, hyperbolic
+arcs included, for the same 5 cases and for R=2, theta=90 deg and R=20, theta=30 deg.
+In every case there is a single minimum. It is admissible, elliptic, and equal to the one
+found on the elliptic interval. This is a finite numerical check; the general statement
+is Proposition 2.2 of the article. Output: `global_min_check_log.txt`.
 
 ### C. Scaling laws (tested on the independent script itself, not on otca_c)
 Script: `scaling_check.py`.
@@ -68,10 +82,10 @@ No erroneous reuse of f1 at both points in the CODE.
 |---|---|
 | `lambert_independent_mp.py` | Core independent method (p-iteration, mpmath 50-digit precision) |
 | `vector_reconstruction.py` | Control A |
-| `global_min_check.py` | Control B |
+| `global_min_check.py` / `global_min_check_log.txt` | Control B, on the elliptic and on the physically admissible interval |
 | `scaling_check.py` | Control C |
 | `k_convergence.py` | Independent finite-difference check of curvature coefficient K |
 | `grid_compare.py` / `grid_compare_results.json` | Run A (36 cases) |
-| `grid_compare_full.py` / `grid_compare_full_results.json` | Run B (230 cases, matches ATBD Annex B.3) |
+| `grid_compare_full.py` / `grid_compare_full_results.json` | Run B (230 cases, matches ATBD Annex C) |
 | `k_convergence_results.json` | K convergence sweep results (4 R values x 10 phi steps) |
 | `plot_dv_curves.py` / `dv_curves_global_min_check.png` | Figure for Control B |

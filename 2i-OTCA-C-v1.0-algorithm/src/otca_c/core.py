@@ -4,11 +4,10 @@ Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 Licensed under the Research, Education and Non-Commercial Use License
 (NCSL-1.0). See LICENSE-CODE.md at the repository root for the full terms.
 
-Theorems relied upon: none of the manuscript's own numbered theorems
-directly. The correctness of the root-finder below rests on the
-repository's supplementary existence/uniqueness result
-(`circular/existence_uniqueness_minimizer/` -- not a numbered lemma of
-the manuscript; see `STATUS.md`). Theorem 1 (global monotonicity in
+Theorems relied upon: Theorem 3.24 of the manuscript (uniqueness and
+non-degeneracy of the minimizer; proof files in
+`circular/existence_uniqueness_minimizer/`). The correctness of the
+root-finder below rests on it. Theorem 1 (global monotonicity in
 phi) and Theorem 2 (local curvature at Hohmann) are not needed here:
 this module solves for p* at a single, fixed phi and does not depend
 on how the resulting cost varies as phi changes.
@@ -19,9 +18,8 @@ All quantities here are in the repository's own normalized units
 (`docs/mathematical_conventions.md`): `r1 = 1`, `mu = 1`, `R := r2/r1 > 1`,
 `phi := pi - Delta_theta in (0, pi)` the transfer-angle variable (Hohmann is
 `phi = 0`). `p` is the semi-latus rectum of the transfer orbit, `p* (phi,R)`
-its minimizing value (global existence and uniqueness established by a supplementary
-repository result -- not a numbered lemma of the manuscript -- in
-`circular/existence_uniqueness_minimizer/`; see `STATUS.md`).
+its minimizing value (existence and uniqueness: Theorem 3.24 of the manuscript,
+`circular/existence_uniqueness_minimizer/`).
 
 This module reproduces, without modification, the exact primitive cost
 definitions verified independently in
@@ -31,14 +29,12 @@ definitions verified independently in
 symbolic derivative `C_p` needed for the root-finder below is derived here
 directly from that same definition with SymPy (not hand-transcribed), then
 compiled to an ordinary fast numeric function -- the same pattern used by
-`circular/inflection_uniqueness_R2/mesh_certificate_R2.py` and
-`krawczyk_certificate_R2.py`, so a reader who has already checked those
-proof scripts recognizes the construction immediately.
+`circular/theorem_4/03_central_mesh/mesh_certificate_R2.py`, so a reader who
+has already checked that proof script recognizes the construction immediately.
 
 Why the root-finder is safe (not just "it usually works"): the
-existence/uniqueness result (`circular/existence_uniqueness_minimizer/
-lemma1_closure_stationary_point.py` -- a supplementary repository result,
-not a numbered lemma of the manuscript; see `STATUS.md`)
+uniqueness theorem (Theorem 3.24 of the manuscript;
+`circular/existence_uniqueness_minimizer/lemma1_closure_stationary_point.py`)
 proves `C_p(p,phi,R) < 0` as `p -> 0+` and `C_p(p,phi,R) -> +infinity` as
 `p -> +infinity`, for every `phi in (0,pi)` and `R>1` -- so a sign change,
 and by the same lemma's interior argument exactly one, is guaranteed to
@@ -78,7 +74,7 @@ _e = sp.sqrt(_e2)
 # Compiled to ordinary (non-interval) floating point for speed: this module
 # is the operational/engineering component, not a certification script --
 # the certificates for the specific case R=2 live in
-# `circular/inflection_uniqueness_R2/` and use interval arithmetic instead.
+# `circular/theorem_4/` and use interval arithmetic instead.
 _f_S1 = sp.lambdify((_p, _phi, _R), _S1, "numpy")
 _f_S2 = sp.lambdify((_p, _phi, _R), _S2, "numpy")
 _f_C = sp.lambdify((_p, _phi, _R), _C, "numpy")

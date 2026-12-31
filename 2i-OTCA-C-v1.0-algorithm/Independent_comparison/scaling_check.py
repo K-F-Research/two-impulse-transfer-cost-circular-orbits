@@ -2,7 +2,7 @@
 2i-OTCA-C v1.0 -- Independent numerical cross-check (Lambert p-iteration method)
 Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 Licensed under the Research, Education and Non-Commercial Use License (NCSL-1.0).
-See the project LICENSE file / ATBD Annex A for the full license text.
+See the project LICENSE file / Annex D of the surrogate ATBD for the full license text.
 
 Control C: physical scaling properties, tested against the INDEPENDENT
 script itself (not otca_c), so these checks do not depend on core.py at all.

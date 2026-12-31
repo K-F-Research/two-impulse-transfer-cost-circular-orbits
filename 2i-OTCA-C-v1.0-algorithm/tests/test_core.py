@@ -38,7 +38,7 @@ def test_p_star_is_a_local_minimum():
 
 def test_r2_curvature_sign_matches_theorem4():
     """Independent regression against the certified result of Theorem 4
-    (circular/inflection_uniqueness_R2/): for R=2, the curvature of V_2
+    (circular/theorem_4/): for R=2, the curvature of V_2
     changes sign at phi_c approx 164.3710517 deg -- i.e. just below that
     angle the stationary point is in one curvature regime, just above it,
     the other. We check this indirectly: the cost function's second

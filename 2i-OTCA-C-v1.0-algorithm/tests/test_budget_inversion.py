@@ -16,7 +16,11 @@ import random
 import pytest
 
 from otca_c import core, hohmann
-from otca_c.budget_inversion import invert_phi_for_budget
+from otca_c.budget_inversion import (
+    _solve_near_pi,
+    cost_limit_at_pi,
+    invert_phi_for_budget,
+)
 from otca_c.errors import ConvergenceError, DomainError
 from otca_c.units import EARTH_MU_KM3_S2, circular_speed_km_s
 
@@ -120,12 +124,45 @@ def test_regression_against_published_grid_round_trip():
         )
 
 
-def test_extreme_near_degenerate_budget_does_not_hang():
-    """A very large budget pushes phi_max close to the pi boundary (the
-    degenerate antipodal-ish transfer); the solver must still terminate
-    (possibly via the bisection fallback near the steep boundary) rather
-    than raise ConvergenceError or loop indefinitely."""
-    r1_km, r2_km = 6678.0, 13356.0
-    result = invert_phi_for_budget(r1_km, r2_km, delta_v_budget_km_s=1000.0)
-    assert result.delta_theta_min_deg < 1.0
-    assert abs(result.residual_km_s) < 1e-2
+@pytest.mark.parametrize("R", [1.05, 1.5, 2.0, 5.0, 11.94, 100.0])
+@pytest.mark.parametrize("factor", [1.0, 1.001, 100.0])
+def test_budget_at_or_above_the_limit_is_rejected(R, factor):
+    """The optimal cost has the finite limit sqrt(3-2/R)+1/sqrt(R) as
+    phi -> pi. A budget at or above it affords every angle: there is no
+    largest deviation, and a clear DomainError is expected instead of an
+    angle close to pi with a nonzero residual."""
+    r1_km = 6678.0
+    limit_km_s = cost_limit_at_pi(R) * circular_speed_km_s(r1_km, EARTH_MU_KM3_S2)
+    with pytest.raises(DomainError, match="every transfer angle"):
+        invert_phi_for_budget(r1_km, r1_km * R, limit_km_s * factor)
+
+
+@pytest.mark.parametrize("R", [1.05, 1.5, 2.0, 5.0, 11.94, 100.0])
+@pytest.mark.parametrize("gap", [1e-3, 1e-5, 1e-7, 1e-9])
+def test_budget_just_below_the_limit_is_solved_accurately(R, gap):
+    """Just below the limit the equation still has one solution, close to
+    pi, and it must be found with a residual at rounding level. The slope of
+    V_R at phi = pi is (1/Delta + kappa^2)/(2 u0), so the angle left is
+    checked against this first-order prediction."""
+    r1_km = 6678.0
+    vc1 = circular_speed_km_s(r1_km, EARTH_MU_KM3_S2)
+    limit = cost_limit_at_pi(R)
+    result = invert_phi_for_budget(r1_km, r1_km * R, limit * (1.0 - gap) * vc1)
+    assert abs(result.residual_km_s) < 1e-11
+    kappa2 = 1.0 / R
+    slope = (1.0 / math.sqrt(3.0 - 2.0 * kappa2) + kappa2) / (
+        2.0 * math.sqrt(0.5 * (1.0 - kappa2))
+    )
+    left = math.radians(result.delta_theta_min_deg)
+    assert math.isclose(left, gap * limit / slope, rel_tol=max(20 * gap, 1e-5))
+
+
+@pytest.mark.parametrize("R", [1.05, 2.0, 10.0])
+def test_near_pi_formula_matches_core(R):
+    """The two evaluations of the optimal cost agree where both are accurate."""
+    for d in (0.05, 0.02, 0.009):
+        phi = math.pi - d
+        V, p = _solve_near_pi(d, R)
+        p_core = core.find_p_star(phi, R)
+        assert math.isclose(V, core.cost(p_core, phi, R), rel_tol=1e-10)
+        assert math.isclose(p, p_core, rel_tol=1e-8)

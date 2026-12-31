@@ -1,0 +1,19 @@
+Elliptic interval, dense scan (4000 samples/case):
+  r1=6678.00 r2=8013.60 theta=179.0: bracket=(7221.776,7348.397) n_local_minima=1 scan_min_p=7285.1022 golden_p=7285.0886 rel_gap_golden_vs_scan=1.10e-05 min_near_boundary=no
+  r1=6678.00 r2=10017.00 theta=170.0: bracket=(7327.037,8695.258) n_local_minima=1 scan_min_p=8012.3447 golden_p=8012.3532 rel_gap_golden_vs_scan=7.03e-09 min_near_boundary=no
+  r1=6678.00 r2=33390.00 theta=150.0: bracket=(8705.109,12866.547) n_local_minima=1 scan_min_p=10924.7502 golden_p=10925.1973 rel_gap_golden_vs_scan=8.92e-08 min_near_boundary=no
+  r1=6678.00 r2=6811.56 theta=179.0: bracket=(6685.269,6802.969) n_local_minima=1 scan_min_p=6744.1335 golden_p=6744.1188 rel_gap_golden_vs_scan=1.27e-03 min_near_boundary=no
+  r1=6678.00 r2=133560.00 theta=150.0: bracket=(10689.552,13338.274) n_local_minima=1 scan_min_p=12237.4547 golden_p=12237.5813 rel_gap_golden_vs_scan=4.58e-09 min_near_boundary=no
+
+ALL CASES CONFIRMED SINGLE GLOBAL MINIMUM, NOT NEAR BOUNDARY: True
+
+Physically admissible interval, dense scan (4000 samples/case):
+  r1=6678.00 r2=8013.60 theta=179.0: physical=(7285.040,7285.141) hyperbolic_samples=0 n_local_minima=1 rel_gap=9.47e-12 e_at_minimum=0.0909 minimum_admissible=True
+  r1=6678.00 r2=10017.00 theta=170.0: physical=(8001.351,8025.886) hyperbolic_samples=0 n_local_minima=1 rel_gap=2.67e-10 e_at_minimum=0.2007 minimum_admissible=True
+  r1=6678.00 r2=33390.00 theta=150.0: physical=(10621.602,11689.513) hyperbolic_samples=0 n_local_minima=1 rel_gap=4.34e-09 e_at_minimum=0.6812 minimum_admissible=True
+  r1=6678.00 r2=6811.56 theta=179.0: physical=(6744.114,6744.124) hyperbolic_samples=0 n_local_minima=1 rel_gap=6.11e-12 e_at_minimum=0.0099 minimum_admissible=True
+  r1=6678.00 r2=133560.00 theta=150.0: physical=(11944.122,13603.681) hyperbolic_samples=606 n_local_minima=1 rel_gap=2.56e-10 e_at_minimum=0.9130 minimum_admissible=True
+  r1=6678.00 r2=13356.00 theta=90.0: physical=(6678.000,13356.000) hyperbolic_samples=0 n_local_minima=1 rel_gap=1.52e-08 e_at_minimum=0.4472 minimum_admissible=True
+  r1=6678.00 r2=133560.00 theta=30.0: physical=(935.177,inf) hyperbolic_samples=3852 n_local_minima=1 rel_gap=3.27e-07 e_at_minimum=0.9927 minimum_admissible=True
+
+ALL CASES: SINGLE MINIMUM, ADMISSIBLE, EQUAL TO THE ONE FOUND ABOVE: True

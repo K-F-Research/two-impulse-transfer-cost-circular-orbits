@@ -49,7 +49,7 @@ the distinction already established in ATBD Section 9:
 | Test file | Test cases collected | Result | Category |
 |---|---:|---|---|
 | `test_api.py` | 6 | 6 passed | Unit (public API) |
-| `test_budget_inversion.py` | 29 | 29 passed | Unit + metamorphic (budget-to-angle inversion; Theorem 1, Theorem 3) |
+| `test_budget_inversion.py` | 73 | 73 passed | Unit + metamorphic (budget-to-angle inversion; Theorem 1, Theorem 3), including budgets just below, at and above the finite limit of the cost |
 | `test_core.py` | 12 | 12 passed | Unit (cost function, p* solver) |
 | `test_curvature_regime.py` | 6 | 6 passed | Unit (R=2 curvature-regime classifier; Theorem 4), including a pin of the module's certified constants against `circular/theorem_4/03_central_mesh/mesh_certificate_R2.py` |
 | `test_derived.py` | 20 | 20 passed | Unit (periods, altitudes, propellant fraction) |
@@ -64,7 +64,7 @@ the distinction already established in ATBD Section 9:
 | `test_surrogate_adversarial.py` | 20 | 20 passed | Adversarial / numerical stability |
 | `test_surrogate_extra.py` | 43 | 43 passed | Unit (surrogate domain boundaries, package exposure) |
 | `test_surrogate_properties.py` | 57 | 57 passed | Metamorphic (surrogate scaling laws) |
-| **Total** | **585** | **585 passed, 0 skipped, 0 failed** | |
+| **Total** | **629** | **629 passed, 0 skipped, 0 failed** | |
 
 Verbatim console output of this run is archived alongside this document
 as `pytest_full_run_output.txt`.
@@ -94,10 +94,10 @@ snapshot-consistency check), 0 failed.
 ## 4. Coverage of the two newer modules
 
 `budget_inversion.py` (budget-to-angle inversion, relying on Theorem 1 for
-existence/uniqueness and Theorem 3 for the safeguarded-Newton-in-`z`
+uniqueness and Theorem 3 for the safeguarded-Newton-in-`z`
 solver's own structure) and `curvature_regime.py` (the R=2-only curvature
 sign-change classifier relying on Theorem 4) each have their own dedicated
-test file, `test_budget_inversion.py` (29 cases) and
+test file, `test_budget_inversion.py` (73 cases) and
 `test_curvature_regime.py` (6 cases). The latter includes a pin test that
 reads the certified constants `W_C_CERTIFIED` and `PHI_C_CERTIFIED_DEG`
 directly out of `circular/theorem_4/03_central_mesh/mesh_certificate_R2.py`
@@ -113,8 +113,8 @@ dependency statement for both modules.
   present as siblings of `2i-OTCA-C-v1.0-algorithm/`.
 - Package under test: `otca-c`, version `0.1.0` (`pyproject.toml`),
   installed in editable mode (`pip install -e .`).
-- Result: 585 passed, 0 skipped, 0 failed.
+- Result: 629 passed, 0 skipped, 0 failed.
 - This document reports a single execution; it is not a statement about
   behaviour across Python versions, operating systems, or dependency
-  versions beyond those installed at execution time (see ATBD Section
-  9.7.1, Reproducibility, for the pinned/resolved dependency record).
+  versions beyond those installed at execution time (see Section
+  13.4 of the surrogate ATBD, Reproducibility, for the pinned/resolved dependency record).

@@ -8,9 +8,9 @@ Theorems relied upon: Theorem 4 (certified curvature sign change of the
 curvature determinant H(p,phi) along the physical stationary branch,
 at R=2 exactly). This module is a narrow diagnostic, not a general
 solver: its scope is strictly R=2. The extension of Theorem 4's
-sign-change picture to general R>1 is Conjecture 2
-(`circular/curvature_sign_change_general_R/`), which remains an OPEN
-CONJECTURE -- see `STATUS.md`. This module never extrapolates to R!=2.
+sign-change picture to every R>1 is Theorem 5
+(`circular/curvature_sign_change_general_R/`); the position of the sign
+change is certified at R=2 only, so this module never extrapolates to R!=2.
 
 WHAT THIS MODULE IS, IN ONE SENTENCE
 -------------------------------------
@@ -37,9 +37,9 @@ THIS MODULE DOES NOT RE-ESTABLISH THEOREM 4
 -----------------------------------------------
 It does not re-run any interval-arithmetic certification; it only (1)
 solves for p* at the caller's (phi, R=2) via the package's own existing
-solver (`core.solve`, already relied upon by `api.compute_transfer`),
+solver (`core.find_p_star`, already relied upon by `api.compute_transfer`),
 (2) computes w := sqrt(p*), and (3) compares w to the already-certified
-w_c. The classification is therefore only as trustworthy as `core.solve`
+w_c. The classification is therefore only as trustworthy as `core.find_p_star`
 itself (already exercised across this package's whole test suite) plus
 the one certified constant copied in below.
 """
@@ -123,9 +123,10 @@ def classify_curvature_regime(
     Raises
     ------
     DomainError
-        If R := r2_km/r1_km is not 2 (within tolerance): Theorem 4 is
-        proven for R=2 only; its extension to general R>1 is the OPEN
-        Conjecture 2 (`circular/curvature_sign_change_general_R/`).
+        If R := r2_km/r1_km is not 2 (within tolerance): the position
+        of the sign change is certified for R=2 only. That exactly one
+        occurs for every R>1 is Theorem 5
+        (`circular/curvature_sign_change_general_R/`).
         This function never extrapolates to another R.
         Also raised for invalid radii or the degenerate zero-angle
         transfer, same convention as `api.compute_transfer`.
@@ -137,10 +138,10 @@ def classify_curvature_regime(
         raise DomainError(
             f"this diagnostic is certified for R=2 only (got R={R!r} from "
             f"r1_km={r1_km!r}, r2_km={r2_km!r}): Theorem 4's curvature "
-            "sign change is proven at R=2 exactly; its extension to "
-            "general R>1 is Conjecture 2 "
-            "(`circular/curvature_sign_change_general_R/`), which remains "
-            "an OPEN CONJECTURE (see STATUS.md). This function never "
+            "sign change is located rigorously at R=2 only. Exactly one "
+            "sign change occurs for every R>1 (Theorem 5, "
+            "`circular/curvature_sign_change_general_R/`), but its "
+            "position is not certified there. This function never "
             "extrapolates beyond the certified R=2 case."
         )
 

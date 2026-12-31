@@ -2,7 +2,7 @@
 2i-OTCA-C v1.0 -- Independent numerical cross-check (Lambert p-iteration method)
 Copyright (c) 2026 Frederic G. Speyser & Kseniya Vyatkina
 Licensed under the Research, Education and Non-Commercial Use License (NCSL-1.0).
-See the project LICENSE file / ATBD Annex A for the full license text.
+See the project LICENSE file / Annex D of the surrogate ATBD for the full license text.
 
 Control A: reconstruct the two impulses as explicit 2D vectors (radial +
 tangential components in the local orbital-plane frame at each point),
@@ -17,15 +17,13 @@ or typing the scalar formula.
 """
 import mpmath as mp
 mp.mp.dps = 50
-from lambert_independent_mp import _e_of_p, _bracket_admissible_interval, _golden_section_min
+from lambert_independent_mp import _e_of_p, _bracket_elliptic_interval, _golden_section_min
 
 def dv_vector_form(p, r1, r2, theta, mu):
     ct, st = mp.cos(theta), mp.sin(theta)
     ecf1 = p / r1 - 1
     esf1 = ((p / r1 - 1) * ct - (p / r2 - 1)) / st
     e = mp.sqrt(ecf1**2 + esf1**2)
-    if e >= 1:
-        return mp.nan
     f1 = mp.atan2(esf1, ecf1)
     f2 = f1 + theta
     h = mp.sqrt(mu * p)
