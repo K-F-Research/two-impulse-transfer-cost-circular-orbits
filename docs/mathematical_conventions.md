@@ -17,10 +17,12 @@ definition.
 | `p` | semi-latus rectum of the transfer orbit | `circular/` (all folders) |
 | `t` | `t := sqrt(R)` | `circular/hohmann_local_minimum`, `global_monotonicity`, `universal_convexity_z`, `curvature_sign_change_general_R` |
 | `w` | `w := sqrt(p)` | `circular/theorem_4`, `universal_convexity_z`, `curvature_sign_change_general_R` |
-| `s` | `s := sqrt(p)`, used only as the proof substitution in Lemma 1 | `circular/existence_uniqueness_minimizer` |
+| `s` | `s := sqrt(p)`, script-level name for `w`. In the article, `s = sin(phi)` | `circular/existence_uniqueness_minimizer`, `circular/theorem_4` (endpoint regions) |
+| `kappa` | `kappa := R^(-1/2) = 1/t` in the article (Section 3.13); written `w` in the scripts and proof of `existence_uniqueness_minimizer` | `circular/existence_uniqueness_minimizer` |
+| `tau` | `tau := sin^2(phi/2) = 1/(1+z)` in the article; written `t` in `theorem_4/04_hohmann_endpoint` and `theorem_4/05_upper_bridge` | article Sections 4 and 5.6.4 |
 | `z` | `z := cot^2(phi/2)`, the reparametrized variable of Theorem 3 | `circular/universal_convexity_z`, `circular/curvature_sign_change_general_R` |
 | `x` | `x := cos(phi)` | `circular/theorem_4` only |
-| `rho` | ratio of the two impulse-cost radicands' square roots, root of the governing quartic `F(t,w,rho)=0`; the physical branch `rho*(t,w)` satisfies `0<rho*<1` and `N_rho(rho*)>0` | `circular/universal_convexity_z` |
+| `rho` | `rho := (sqrt(S1)-sqrt(S2))/(sqrt(S1)+sqrt(S2))`, root of the governing quartic `F(t,w,rho)=0`; the physical branch `rho*(t,w)` satisfies `0<rho*<1` and `N_rho(rho*)>0` | `circular/universal_convexity_z`, `circular/curvature_sign_change_general_R` |
 | `V_R(phi)` | optimized two-impulse transfer cost (value function), `V_R(phi) := min_p F(p,phi,R)` | all `circular/` theorem statements |
 | `V(z)` | `V_R(phi)` expressed as a function of `z` instead of `phi` | `circular/universal_convexity_z` |
 | `K(r1,r2)` | local curvature coefficient at Hohmann, `K(r1,r2) := (1/2) V_R''(0)` | article Theorem 2; **see factor-of-2 note below** |
@@ -79,10 +81,11 @@ both proofs side by side should expect `w` and `s` to be interchangeable.
 
 ## Flagged cross-document numbering inconsistency
 
-The published article numbers the
-four central theorems as: Theorem 1 = global monotonicity, Theorem 2 =
+The article numbers its
+five main theorems as: Theorem 1 = global monotonicity, Theorem 2 =
 local curvature at Hohmann, Theorem 3 = universal convexity in `z`, Theorem
-4 = certified curvature sign change at R=2. The proof-folder filenames use a
+4 = certified curvature sign change at R=2, Theorem 5 = single curvature sign
+change for every R>1. The uniqueness of the minimizer is Theorem 3.24. The proof-folder filenames use a
 **different, swapped** internal numbering for the first two results:
 
 - `circular/hohmann_local_minimum/theorem1_hohmann_strict_local_minimum.md`
@@ -92,8 +95,9 @@ local curvature at Hohmann, Theorem 3 = universal convexity in `z`, Theorem
   filed as "Theorem 2" but its content is the article's **Theorem 1**
   (global monotonicity).
 
-Theorem 3 and Theorem 4 are numbered consistently between the article and
-their respective folders (`universal_convexity_z`, `theorem_4`).
+Theorems 3, 4 and 5 are numbered consistently between the article and
+their respective folders (`universal_convexity_z`, `theorem_4`,
+`curvature_sign_change_general_R`).
 This is a real inconsistency, not a typo in this glossary: the two proof
 documents' own titles and internal theorem labels use the swapped
 numbering throughout their text, so rather than renaming the two
