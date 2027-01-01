@@ -41,7 +41,7 @@ Le fichier [`STATUS.md`](STATUS.md) présente l'état scientifique et reproducti
 
 ## Démonstrateur interactif
 
-Le [démonstrateur 2i-OTCA-C v1.0](https://k-f-research.github.io/two-impulse-transfer-cost-circular-orbits/2i-OTCA-C-v1.0-demo/index.html) s'utilise directement dans un navigateur récent, sans installation. Il permet d'explorer les solutions de transfert, de consulter les résultats théoriques de parcourir la documentation des algorithmes et de lire un guide illustré de l'article, écrit pour les non-spécialistes.
+Le [démonstrateur 2i-OTCA-C v1.0](https://k-f-research.github.io/two-impulse-transfer-cost-circular-orbits/2i-OTCA-C-v1.0-demo/index.html) s'utilise directement dans un navigateur récent, sans installation. Il permet d'explorer les solutions de transfert, de consulter les résultats théoriques, de parcourir la documentation des algorithmes et de lire un guide illustré de l'article, écrit pour les non-spécialistes.
 
 ## Périmètre et limites
 
